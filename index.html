@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理备考站 | AP Physics 1/2/C 力学/电磁 一站式备考资料</title>
+<meta name="description" content="AP物理1、AP物理2、AP物理C力学、AP物理C电磁备考资料站：公式库、真题库、实验专项、FRQ答题模板、实用工具与备考指南。">
+<!-- ===== 本地 KaTeX 公式渲染（离线可用，无需联网）===== -->
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!-- ================= 顶部导航栏（新增页面时在下方 li 中追加链接即可）================= -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 首屏简介 ================= -->
+<header class="hero">
+  <div class="container">
+    <h1>AP 物理全科备考资料站</h1>
+    <p>严格对标 College Board 官方考纲，覆盖 AP 物理 1 / 物理 2 / 物理 C 力学 / 物理 C 电磁四科。
+       核心公式、历年真题分类、FRQ 标准得分句式、必考实验话术、实用计算工具，一站备齐。</p>
+    <div class="hero-badges">
+      <span>✓ 对标最新考纲</span>
+      <span>✓ LaTeX 公式渲染</span>
+      <span>✓ FRQ 阅卷标准句式</span>
+      <span>✓ 高频考点标注</span>
+      <span>✓ 离线可用</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 侧边悬浮目录 ================= -->
+<aside class="float-toc" id="floatToc">
+  <a href="#quick-entry">快速入口</a>
+  <a href="#exam-info">考试信息</a>
+  <a href="#compare">选考对比</a>
+  <a href="#sample">公式示例</a>
+  <a href="#faq">常见问题</a>
+</aside>
+
+<main class="container">
+
+  <!-- ================= 快速入口 ================= -->
+  <section id="quick-entry">
+    <h2 class="section-title">快速入口</h2>
+    <p class="section-sub">点击卡片进入对应专题页面（各专题页将按你的指令逐个生成，链接已预留）。</p>
+    <div class="entry-grid">
+      <a class="entry-card" href="physics1.html">
+        <span class="icon">🎯</span>
+        <h3>AP 物理 1</h3>
+        <p>运动学、牛顿定律、能量动量、转动、简谐振动、流体，每章配核心考点与典型 MCQ。</p>
+      </a>
+      <a class="entry-card" href="physics2.html">
+        <span class="icon">🌊</span>
+        <h3>AP 物理 2</h3>
+        <p>热力学、电磁场、电路、波与光学、近代物理，配 FRQ 答题步骤模板。</p>
+      </a>
+      <a class="entry-card" href="physics-c-mechanics.html">
+        <span class="icon">⚙️</span>
+        <h3>物理 C 力学</h3>
+        <p>微积分推导全覆盖：线运动、转动、引力、振荡，区分基础式与进阶推导式。</p>
+      </a>
+      <a class="entry-card" href="physics-c-em.html">
+        <span class="icon">⚡</span>
+        <h3>物理 C 电磁</h3>
+        <p>高斯定理、安培环路、麦克斯韦方程组，大题标准书写格式示范。</p>
+      </a>
+      <a class="entry-card" href="formulas.html">
+        <span class="icon">∑</span>
+        <h3>通用公式大全</h3>
+        <p>四科公式分类检索，LaTeX 渲染，支持一键复制与打印。</p>
+      </a>
+      <a class="entry-card" href="past-papers.html">
+        <span class="icon">📄</span>
+        <h3>历年真题分类库</h3>
+        <p>按单元拆分历年 MCQ 与 FRQ，标注高频考点与易错题。</p>
+      </a>
+      <a class="entry-card" href="labs.html">
+        <span class="icon">🔬</span>
+        <h3>实验专项</h3>
+        <p>官方必考实验全覆盖：数据处理、图像分析、误差分析答题话术。</p>
+      </a>
+      <a class="entry-card" href="tools.html">
+        <span class="icon">🧮</span>
+        <h3>实用工具</h3>
+        <p>单位换算器、向量计算器、物理常数表、分数小数换算。</p>
+      </a>
+      <a class="entry-card" href="guide.html">
+        <span class="icon">🧭</span>
+        <h3>备考指南</h3>
+        <p>分值分布、容错分、考场答题技巧、常见扣分点总结。</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 考试时间与分值 ================= -->
+  <section id="exam-info">
+    <h2 class="section-title">考试时间与分值</h2>
+    <p class="section-sub">自 2024–25 学年起，四门 AP 物理考试统一为 3 小时：选择题 40 题 / 80 分钟，自由作答题 4 题 / 100 分钟，各占 50%。全程可用计算器，并提供公式表。</p>
+    <div class="exam-grid">
+      <div class="exam-card">
+        <header><h3>AP 物理 1</h3><span class="tag">代数基础</span></header>
+        <table>
+          <tr><th>考试时长</th><td>3 小时</td></tr>
+          <tr><th>选择题 MCQ</th><td>40 题 / 80 分钟 / 占 50%</td></tr>
+          <tr><th>大题 FRQ</th><td>4 题 / 100 分钟 / 占 50%</td></tr>
+          <tr><th>数学要求</th><td>代数、三角函数，无微积分</td></tr>
+          <tr><th>内容范围</th><td>运动学、力与牛顿定律、圆周运动、能量、动量、简谐振动、转动、流体</td></tr>
+        </table>
+      </div>
+      <div class="exam-card">
+        <header><h3>AP 物理 2</h3><span class="tag">代数基础</span></header>
+        <table>
+          <tr><th>考试时长</th><td>3 小时</td></tr>
+          <tr><th>选择题 MCQ</th><td>40 题 / 80 分钟 / 占 50%</td></tr>
+          <tr><th>大题 FRQ</th><td>4 题 / 100 分钟 / 占 50%</td></tr>
+          <tr><th>数学要求</th><td>代数、三角函数，无微积分</td></tr>
+          <tr><th>内容范围</th><td>热力学、电场与电势、电路、磁场、电磁感应、波与光学、近代物理</td></tr>
+        </table>
+      </div>
+      <div class="exam-card">
+        <header><h3>AP 物理 C：力学</h3><span class="tag">微积分基础</span></header>
+        <table>
+          <tr><th>考试时长</th><td>3 小时</td></tr>
+          <tr><th>选择题 MCQ</th><td>40 题 / 80 分钟 / 占 50%</td></tr>
+          <tr><th>大题 FRQ</th><td>4 题 / 100 分钟 / 占 50%</td></tr>
+          <tr><th>数学要求</th><td>微分与积分（可同步学习微积分）</td></tr>
+          <tr><th>内容范围</th><td>运动学、牛顿定律、功能、动量、转动、振荡、万有引力</td></tr>
+        </table>
+      </div>
+      <div class="exam-card">
+        <header><h3>AP 物理 C：电磁</h3><span class="tag">微积分基础</span></header>
+        <table>
+          <tr><th>考试时长</th><td>3 小时</td></tr>
+          <tr><th>选择题 MCQ</th><td>40 题 / 80 分钟 / 占 50%</td></tr>
+          <tr><th>大题 FRQ</th><td>4 题 / 100 分钟 / 占 50%</td></tr>
+          <tr><th>数学要求</th><td>微分与积分（含简单微分方程）</td></tr>
+          <tr><th>内容范围</th><td>静电场、导体电容、电路、磁场、电磁感应、麦克斯韦方程组</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 选考对比表 ================= -->
+  <section id="compare">
+    <h2 class="section-title">四科对比与选考建议</h2>
+    <p class="section-sub">一张表看清四门考试差异，避免报错科目。</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <tr>
+          <th>维度</th><th>物理 1</th><th>物理 2</th><th>物理 C 力学</th><th>物理 C 电磁</th>
+        </tr>
+        <tr>
+          <td><strong>数学工具</strong></td>
+          <td>代数＋三角</td><td>代数＋三角</td><td>微积分</td><td>微积分＋常微分方程初步</td>
+        </tr>
+        <tr>
+          <td><strong>前置要求</strong></td>
+          <td>学过几何/代数II</td>
+          <td>建议先修物理1或同等课程</td>
+          <td>同步或已修微积分</td>
+          <td>建议先修C力学</td>
+        </tr>
+        <tr>
+          <td><strong>内容深度</strong></td>
+          <td>概念定性为主</td>
+          <td>面广、概念多</td>
+          <td>范围窄、推导深</td>
+          <td>范围窄、数学要求高</td>
+        </tr>
+        <tr>
+          <td><strong>典型适合人群</strong></td>
+          <td>第一门物理课</td>
+          <td>已修物理1，目标理工/生医</td>
+          <td>目标工程/物理专业</td>
+          <td>目标工程/物理/电子专业</td>
+        </tr>
+        <tr>
+          <td><strong>常见组合</strong></td>
+          <td colspan="2">物理1 → 物理2（连读两年）</td>
+          <td colspan="2">C力学 + C电磁（同年连考，各半天）</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 公式渲染示例（演示公式块+一键复制，正式内容在各专题页）================= -->
+  <section id="sample">
+    <h2 class="section-title">公式渲染与复制示例</h2>
+    <p class="section-sub">全站公式均以 LaTeX 书写、KaTeX 本地渲染；点击公式块右上角「复制」即可复制 LaTeX 源码。正式公式库见「公式库」页面。</p>
+
+    <details class="panel" open>
+      <summary>示例一：匀变速直线运动（AP 物理 1 / C 力学公共考点）</summary>
+      <div class="panel-body">
+        <p>位移—时间关系（初速度 $v_0$、恒定加速度 $a$）：</p>
+        <div class="formula-box" data-tex="x = x_0 + v_0 t + \dfrac{1}{2} a t^2">
+          $$x = x_0 + v_0 t + \frac{1}{2} a t^2$$
+          <button class="copy-btn">复制</button>
+        </div>
+        <p>速度—位移关系（消去时间 $t$）：</p>
+        <div class="formula-box" data-tex="v^2 = v_0^2 + 2a(x - x_0)">
+          $$v^2 = v_0^2 + 2a(x - x_0)$$
+          <button class="copy-btn">复制</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>示例二：转动 vs 平动对照（高频易混点）</summary>
+      <div class="panel-body">
+        <p>牛顿第二定律的平动与转动形式：</p>
+        <div class="formula-box" data-tex="\sum F = ma \qquad \sum \tau = I\alpha">
+          $$\sum F = ma \qquad \Longleftrightarrow \qquad \sum \tau = I\alpha$$
+          <button class="copy-btn">复制</button>
+        </div>
+        <p>动能的两种形式（物理 C 还要求会推导 $K=\tfrac{1}{2}I\omega^2$）：</p>
+        <div class="formula-box" data-tex="K = \dfrac{1}{2}mv^2 \qquad K_{rot} = \dfrac{1}{2}I\omega^2">
+          $$K = \frac{1}{2}mv^2 \qquad \Longleftrightarrow \qquad K_{\text{rot}} = \frac{1}{2}I\omega^2$$
+          <button class="copy-btn">复制</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 常见问题（折叠面板示例）================= -->
+  <section id="faq">
+    <h2 class="section-title">常见问题</h2>
+    <p class="section-sub">点击展开查看。更多备考策略见「备考指南」页面。</p>
+
+    <details class="panel">
+      <summary>物理 1/2 和物理 C 的转动内容有什么区别？</summary>
+      <div class="panel-body">
+        <p>物理 1 只要求定性分析和基本公式套用（$\tau = rF\sin\theta$、$\sum\tau = I\alpha$），转动惯量直接给出；
+        物理 C 则要求用积分推导转动惯量 $I = \int r^2\,dm$、结合微积分处理变力矩与角加速度为非常量的问题。
+        两科对比表格详见各专题页。</p>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>FRQ 大题怎么写才能拿满步骤分？</summary>
+      <div class="panel-body">
+        <p>AP 阅卷按「得分点（point）」给分：写出物理原理（如「由机械能守恒」）得 1 分，
+        正确代入公式得 1 分，数值答案带正确单位再得 1 分。即使最终答案算错，过程分仍可拿到大半。
+        本站物理 2 与物理 C 页面提供逐句 FRQ 标准得分句式模板。</p>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>公式表考试时会给，还需要背公式吗？</summary>
+      <div class="panel-body">
+        <p>会给公式表，但只列式子、不解释含义与适用条件。高频公式必须熟练到「看到题型即调出公式」，
+        否则 80 分钟 40 道 MCQ 的节奏下翻表会严重拖慢速度。</p>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>本站如何部署到 GitHub Pages？</summary>
+      <div class="panel-body">
+        <p>本页下方「部署教程」给出完整步骤，纯静态文件上传即用，无需任何后端与付费服务。</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 部署教程 ================= -->
+  <section id="deploy">
+    <h2 class="section-title">部署与使用教程</h2>
+    <p class="section-sub">本站为纯静态站点，本地双击 HTML 即可使用；以下为零成本上线方法。</p>
+    <details class="panel" open>
+      <summary>方式一：本地直接使用</summary>
+      <div class="panel-body">
+        <p>保持文件夹结构不变（<code>index.html</code> 与 <code>assets/</code> 同级），双击任意 HTML 文件即可在浏览器中打开使用，公式渲染、深色模式等全部功能离线可用。</p>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>方式二：GitHub Pages 免费部署（推荐）</summary>
+      <div class="panel-body">
+        <p>1. 在 GitHub 新建仓库，如 <code>ap-physics</code>；<br>
+        2. 将本站全部文件（含 <code>assets</code> 文件夹）上传到仓库根目录；<br>
+        3. 进入仓库 <strong>Settings → Pages</strong>，Source 选择 <code>main</code> 分支根目录，保存；<br>
+        4. 约 1 分钟后访问 <code>https://你的用户名.github.io/ap-physics/</code> 即可。</p>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>方式三：其他免费静态托管</summary>
+      <div class="panel-body">
+        <p>也可将文件夹拖入 Netlify Drop、Vercel 或 Cloudflare Pages，均为免费且无需配置。</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · 纯静态开源学习资料 · 内容对标 College Board 官方考纲</p>
+    <p style="margin-top:6px">AP® 为 College Board 注册商标，本站为个人备考资料整理，与官方无隶属关系。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

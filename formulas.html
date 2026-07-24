@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通用公式大全 | 分类检索·一键复制·可打印 | AP物理备考站</title>
+<meta name="description" content="AP物理四科公式大全：支持按科目分类检索、关键词过滤，LaTeX渲染，一键复制，打印友好。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ===== 本页专用：筛选栏与打印样式 ===== */
+.filter-bar{position:sticky;top:56px;z-index:80;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;padding:5px 14px;font-size:.84rem;cursor:pointer}
+.chip:hover{border-color:var(--primary)}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filter-input{flex:1;min-width:180px;padding:7px 14px;border:1px solid var(--border);border-radius:16px;font-size:.86rem;background:var(--card);color:var(--text);outline:none}
+.filter-input:focus{border-color:var(--primary)}
+.print-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;padding:5px 14px;font-size:.84rem;cursor:pointer}
+.print-btn:hover{border-color:var(--primary);color:var(--primary)}
+.formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}
+.f-group{margin-bottom:26px;break-inside:avoid}
+.f-group h4{font-size:1rem;margin-bottom:4px;color:var(--primary)}
+.f-group .g-sub{font-size:.78rem;color:var(--text-secondary);margin-bottom:6px}
+.f-hidden{display:none!important}
+@media(max-width:760px){.formula-grid{grid-template-columns:1fr}}
+/* 打印：只留公式内容 */
+@media print{
+  .navbar,.float-toc,.back-top,.filter-bar,footer,.page-hero .hero-badges{display:none!important}
+  body{background:#fff}
+  .formula-box{border:1px solid #999;box-shadow:none}
+  .copy-btn{display:none}
+  .page-hero{background:none;color:#000;padding:10px 0}
+  .page-hero h1{color:#000;font-size:1.2rem}
+  .page-hero p,.crumb{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html" class="active">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › 通用公式大全 <span class="en">Formula Sheet</span></div>
+    <h1>AP 物理通用公式大全 <span class="en">Master Formula Sheet</span></h1>
+    <p>四科公式按科目与主题分类。支持科目筛选与关键词过滤；点「复制」获取 LaTeX 源码；点「打印」输出干净纸质版。
+    <span class="en">Filter by subject or keyword, copy LaTeX source, or print a clean sheet.</span></p>
+    <div class="hero-badges"><span>考试时官方提供公式表，本页用于平时背诵与速查</span></div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#cat-p1">物理1</a>
+  <a href="#cat-p2">物理2</a>
+  <a href="#cat-pcm">C力学</a>
+  <a href="#cat-pce">C电磁</a>
+  <a href="#cat-const">常数</a>
+</aside>
+
+<!-- ===== 筛选栏：新增科目时在下方加一个 button，并给对应分组加 data-cat ===== -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="filter-row">
+      <button class="chip active" data-cat="all">全部</button>
+      <button class="chip" data-cat="p1">物理 1</button>
+      <button class="chip" data-cat="p2">物理 2</button>
+      <button class="chip" data-cat="pcm">物理 C 力学</button>
+      <button class="chip" data-cat="pce">物理 C 电磁</button>
+      <input class="filter-input" id="filterInput" placeholder="输入关键词过滤，如：动量 / 高斯 / 周期…">
+      <button class="print-btn" onclick="window.print()">🖨️ 打印</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- ================= 物理 1（新增公式：复制 .formula-box 块改 data-tex 与公式即可；新增分组：复制 .f-group 块）================= -->
+<section id="cat-p1">
+  <h2 class="section-title">AP 物理 1 <span class="en">Physics 1</span></h2>
+  <p class="section-sub">运动学 · 动力学 · 能量 · 动量 · 转动 · 振动 · 流体</p>
+  <div class="formula-grid">
+
+    <div class="f-group" data-cat="p1" data-key="运动学 匀变速 位移 速度 加速度 自由落体">
+      <h4>匀变速运动 <span class="en">Kinematics</span></h4>
+      <div class="g-sub">仅适用于加速度恒定</div>
+      <div class="formula-box" data-tex="v = v_0 + at">$$v = v_0 + at$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="x = x_0 + v_0 t + \tfrac{1}{2}at^2">$$x = x_0 + v_0 t + \tfrac{1}{2}at^2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="v^2 = v_0^2 + 2a(x-x_0)">$$v^2 = v_0^2 + 2a(x-x_0)$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="牛顿定律 摩擦力 向心力 圆周">
+      <h4>动力学 <span class="en">Dynamics</span></h4>
+      <div class="formula-box" data-tex="\sum \vec F = m\vec a">$$\sum\vec F = m\vec a$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="f_k = \mu_k N, \; f_s \le \mu_s N">$$f_k = \mu_k N, \quad f_s \le \mu_s N$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="a_c = \dfrac{v^2}{r} = \omega^2 r">$$a_c = \frac{v^2}{r} = \omega^2 r$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="功 能 动能 势能 功率 机械能守恒">
+      <h4>功与能 <span class="en">Work &amp; Energy</span></h4>
+      <div class="formula-box" data-tex="W = Fd\cos\theta, \; K = \tfrac12 mv^2">$$W = Fd\cos\theta \qquad K = \tfrac{1}{2}mv^2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="U_g = mgh, \; U_s = \tfrac12 kx^2">$$U_g = mgh \qquad U_s = \tfrac{1}{2}kx^2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="W_{net} = \Delta K, \; P = \dfrac{W}{t} = Fv">$$W_{net} = \Delta K \qquad P = \frac{W}{t} = Fv$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="动量 冲量 碰撞 动量守恒">
+      <h4>动量 <span class="en">Momentum</span></h4>
+      <div class="formula-box" data-tex="\vec p = m\vec v, \; J = F\Delta t = \Delta p">$$\vec p = m\vec v \qquad J = F\Delta t = \Delta p$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f}">$$m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="力矩 转动惯量 角动量 转动动能 滚动">
+      <h4>转动 <span class="en">Rotation</span></h4>
+      <div class="formula-box" data-tex="\tau = rF\sin\theta, \; \sum\tau = I\alpha">$$\tau = rF\sin\theta \qquad \sum\tau = I\alpha$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="K_{rot} = \tfrac12 I\omega^2, \; L = I\omega">$$K_{rot} = \tfrac{1}{2}I\omega^2 \qquad L = I\omega$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="v = r\omega, \; a_t = r\alpha">$$v = r\omega \qquad a_t = r\alpha$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="简谐振动 弹簧 单摆 周期 频率">
+      <h4>简谐振动 <span class="en">SHM</span></h4>
+      <div class="formula-box" data-tex="T_s = 2\pi\sqrt{\dfrac{m}{k}}, \; T_p = 2\pi\sqrt{\dfrac{L}{g}}">$$T_s = 2\pi\sqrt{\frac{m}{k}} \qquad T_p = 2\pi\sqrt{\frac{L}{g}}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="E = \tfrac12 kA^2, \; f = \dfrac{1}{T}">$$E = \tfrac{1}{2}kA^2 \qquad f = \frac{1}{T}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p1" data-key="流体 压强 浮力 伯努利 连续性 帕斯卡">
+      <h4>流体 <span class="en">Fluids</span></h4>
+      <div class="formula-box" data-tex="P = \dfrac{F}{A}, \; P = P_0 + \rho g h">$$P = \frac{F}{A} \qquad P = P_0 + \rho gh$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="F_b = \rho V g, \; A_1v_1 = A_2v_2">$$F_b = \rho V_{排}\,g \qquad A_1v_1 = A_2v_2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="P + \tfrac12\rho v^2 + \rho gy = \text{常量}">$$P + \tfrac{1}{2}\rho v^2 + \rho gy = \text{常量}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 物理 2 ================= -->
+<section id="cat-p2">
+  <h2 class="section-title">AP 物理 2 <span class="en">Physics 2</span></h2>
+  <p class="section-sub">热力学 · 电场电势 · 电路 · 磁场 · 波与光学 · 近代物理</p>
+  <div class="formula-grid">
+
+    <div class="f-group" data-cat="p2" data-key="热力学 理想气体 内能 热一律 熵">
+      <h4>热力学 <span class="en">Thermodynamics</span></h4>
+      <div class="formula-box" data-tex="PV = nRT = Nk_B T">$$PV = nRT = Nk_BT$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\Delta U = Q + W, \; \bar K = \tfrac32 k_B T">$$\Delta U = Q + W \qquad \bar K = \tfrac{3}{2}k_BT$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="W = -P\Delta V \;(\text{等压}), \; e = \dfrac{|W|}{|Q_H|}">$$W = -P\Delta V \qquad e = \frac{|W|}{|Q_H|}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p2" data-key="库仑 电场 电势 电势能">
+      <h4>电场与电势 <span class="en">Electrostatics</span></h4>
+      <div class="formula-box" data-tex="F = \dfrac{k q_1 q_2}{r^2}, \; E = \dfrac{F}{q}">$$F = \frac{kq_1q_2}{r^2} \qquad E = \frac{F}{q}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="V = \dfrac{kq}{r}, \; U = qV, \; E = \dfrac{V}{d}">$$V = \frac{kq}{r} \qquad U = qV \qquad E = \frac{V}{d}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p2" data-key="电路 欧姆 电阻 功率 串并联 电容">
+      <h4>电路 <span class="en">Circuits</span></h4>
+      <div class="formula-box" data-tex="V = IR, \; R = \rho\dfrac{L}{A}">$$V = IR \qquad R = \rho\frac{L}{A}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="P = IV = I^2R = \dfrac{V^2}{R}">$$P = IV = I^2R = \frac{V^2}{R}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="Q = CV, \; C = \dfrac{\varepsilon_0 A}{d}">$$Q = CV \qquad C = \frac{\varepsilon_0 A}{d}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p2" data-key="磁场 洛伦兹力 磁通量 法拉第 楞次 感应">
+      <h4>磁场与电磁感应 <span class="en">Magnetism &amp; Induction</span></h4>
+      <div class="formula-box" data-tex="F = qvB\sin\theta, \; F = ILB\sin\theta">$$F = qvB\sin\theta \qquad F = ILB\sin\theta$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="r = \dfrac{mv}{qB}, \; B = \dfrac{\mu_0 I}{2\pi r}">$$r = \frac{mv}{qB} \qquad B = \frac{\mu_0 I}{2\pi r}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\Phi_B = BA\cos\theta, \; \mathcal E = -\dfrac{\Delta\Phi_B}{\Delta t}">$$\Phi_B = BA\cos\theta \qquad \mathcal E = -\frac{\Delta\Phi_B}{\Delta t}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p2" data-key="波 折射 全反射 透镜 干涉 衍射 驻波">
+      <h4>波与光学 <span class="en">Waves &amp; Optics</span></h4>
+      <div class="formula-box" data-tex="v = f\lambda, \; n = \dfrac{c}{v}">$$v = f\lambda \qquad n = \frac{c}{v}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="n_1\sin\theta_1 = n_2\sin\theta_2, \; \sin\theta_c = \dfrac{n_2}{n_1}">$$n_1\sin\theta_1 = n_2\sin\theta_2 \qquad \sin\theta_c = \frac{n_2}{n_1}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\dfrac{1}{f} = \dfrac{1}{d_o} + \dfrac{1}{d_i}, \; d\sin\theta = m\lambda">$$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i} \qquad d\sin\theta = m\lambda$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="p2" data-key="近代 光电效应 能级 质能 半衰期 德布罗意">
+      <h4>近代物理 <span class="en">Modern Physics</span></h4>
+      <div class="formula-box" data-tex="E = hf = \dfrac{hc}{\lambda}, \; K_{max} = hf - \phi">$$E = hf = \frac{hc}{\lambda} \qquad K_{max} = hf - \phi$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="E = \Delta m c^2, \; \lambda = \dfrac{h}{mv}">$$E = \Delta m c^2 \qquad \lambda = \frac{h}{mv}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="N = N_0\left(\tfrac12\right)^{t/T_{1/2}}">$$N = N_0\left(\tfrac{1}{2}\right)^{t/T_{1/2}}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 物理 C 力学 ================= -->
+<section id="cat-pcm">
+  <h2 class="section-title">AP 物理 C：力学 <span class="en">Physics C: Mechanics</span></h2>
+  <p class="section-sub">微积分运动学 · 变力 · 功能 · 动量质心 · 转动 · 引力 · 振荡</p>
+  <div class="formula-grid">
+
+    <div class="f-group" data-cat="pcm" data-key="微积分 运动学 变加速度 积分 求导">
+      <h4>微积分运动学 <span class="en">Calculus Kinematics</span></h4>
+      <div class="formula-box" data-tex="v = \dfrac{dx}{dt}, \; a = \dfrac{dv}{dt}">$$v = \frac{dx}{dt} \qquad a = \frac{dv}{dt}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\Delta x = \int v\,dt, \; \Delta v = \int a\,dt">$$\Delta x = \int v\,dt \qquad \Delta v = \int a\,dt$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="v^2 = v_0^2 + 2\int_{x_0}^{x} a\,dx">$$v^2 = v_0^2 + 2\int_{x_0}^{x} a\,dx$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pcm" data-key="变力 空气阻力 终端速度 微分方程">
+      <h4>变力动力学 <span class="en">Forces with Calculus</span></h4>
+      <div class="formula-box" data-tex="F = \dfrac{dp}{dt}, \; m\dfrac{dv}{dt} = mg - bv">$$F = \frac{dp}{dt} \qquad m\frac{dv}{dt} = mg - bv$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="v_t = \dfrac{mg}{b}, \; v(t) = v_t(1 - e^{-bt/m})">$$v_t = \frac{mg}{b} \qquad v(t) = v_t\left(1-e^{-bt/m}\right)$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pcm" data-key="变力做功 势能 保守力 平衡点">
+      <h4>功与能 <span class="en">Work &amp; Energy</span></h4>
+      <div class="formula-box" data-tex="W = \int \vec F \cdot d\vec r = \Delta K">$$W = \int \vec F\cdot d\vec r = \Delta K$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="F = -\dfrac{dU}{dx}, \; P = \vec F \cdot \vec v">$$F = -\frac{dU}{dx} \qquad P = \vec F\cdot\vec v$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pcm" data-key="冲量 质心 变质量 积分">
+      <h4>动量与质心 <span class="en">Momentum &amp; CM</span></h4>
+      <div class="formula-box" data-tex="J = \int F\,dt = \Delta p">$$J = \int F\,dt = \Delta p$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="x_{cm} = \dfrac{1}{M}\int x\,dm">$$x_{cm} = \frac{1}{M}\int x\,dm$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pcm" data-key="转动惯量 平行轴 角动量 力矩做功">
+      <h4>转动 <span class="en">Rotation</span></h4>
+      <div class="formula-box" data-tex="I = \int r^2\,dm, \; I = I_{cm} + Md^2">$$I = \int r^2\,dm \qquad I = I_{cm} + Md^2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\tau = \dfrac{dL}{dt}, \; W = \int\tau\,d\theta">$$\tau = \frac{dL}{dt} \qquad W = \int\tau\,d\theta$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="L = I\omega, \; K_{rot} = \tfrac12 I\omega^2">$$L = I\omega \qquad K_{rot} = \tfrac{1}{2}I\omega^2$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pcm" data-key="引力 势能 逃逸速度 轨道 振荡 SHM 角频率">
+      <h4>引力与振荡 <span class="en">Gravitation &amp; Oscillations</span></h4>
+      <div class="formula-box" data-tex="F = \dfrac{Gm_1m_2}{r^2}, \; U = -\dfrac{GMm}{r}">$$F = \frac{Gm_1m_2}{r^2} \qquad U = -\frac{GMm}{r}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="v_e = \sqrt{\dfrac{2GM}{R}}, \; E_{orbit} = -\dfrac{GMm}{2r}">$$v_e = \sqrt{\frac{2GM}{R}} \qquad E_{\text{orbit}} = -\frac{GMm}{2r}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\ddot x = -\omega^2 x, \; x(t) = A\cos(\omega t + \phi)">$$\ddot x = -\omega^2 x \qquad x(t) = A\cos(\omega t + \phi)$$<button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 物理 C 电磁 ================= -->
+<section id="cat-pce">
+  <h2 class="section-title">AP 物理 C：电磁 <span class="en">Physics C: E&amp;M</span></h2>
+  <p class="section-sub">库仑 · 高斯 · 电势 · 电容 · 安培 · 感应 · 麦克斯韦</p>
+  <div class="formula-grid">
+
+    <div class="f-group" data-cat="pce" data-key="库仑 连续带电体 电场积分 高斯">
+      <h4>静电场 <span class="en">Electrostatics</span></h4>
+      <div class="formula-box" data-tex="\vec E = \int \dfrac{k\,dq}{r^2}\hat r">$$\vec E = \int \frac{k\,dq}{r^2}\hat r$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\oint \vec E \cdot d\vec A = \dfrac{Q_{enc}}{\varepsilon_0}">$$\oint\vec E\cdot d\vec A = \frac{Q_{enc}}{\varepsilon_0}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\Delta V = -\int\vec E\cdot d\vec l, \; V = \int\dfrac{k\,dq}{r}">$$\Delta V = -\int\vec E\cdot d\vec l \qquad V = \int\frac{k\,dq}{r}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pce" data-key="电容 电介质 RC电路 充放电 时间常数">
+      <h4>电容与 RC <span class="en">Capacitors &amp; RC</span></h4>
+      <div class="formula-box" data-tex="C = \kappa\dfrac{\varepsilon_0 A}{d}, \; U_C = \tfrac12 CV^2">$$C = \kappa\frac{\varepsilon_0 A}{d} \qquad U_C = \tfrac{1}{2}CV^2$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="q(t) = Q_0(1-e^{-t/RC}), \; \tau = RC">$$q(t) = Q_0\left(1-e^{-t/RC}\right) \qquad \tau = RC$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pce" data-key="毕奥萨伐尔 安培环路 螺线管 洛伦兹力">
+      <h4>磁场 <span class="en">Magnetism</span></h4>
+      <div class="formula-box" data-tex="d\vec B = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}">$$d\vec B = \frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\oint\vec B\cdot d\vec l = \mu_0 I_{enc}, \; B_{sol} = \mu_0 nI">$$\oint\vec B\cdot d\vec l = \mu_0 I_{enc} \qquad B_{\text{螺线管}} = \mu_0 nI$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\vec F = q\vec v\times\vec B, \; r = \dfrac{mv}{qB}">$$\vec F = q\vec v\times\vec B \qquad r = \frac{mv}{qB}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+    <div class="f-group" data-cat="pce" data-key="法拉第 楞次 电感 RL LC 位移电流 麦克斯韦 电磁波">
+      <h4>电磁感应与麦克斯韦 <span class="en">Induction &amp; Maxwell</span></h4>
+      <div class="formula-box" data-tex="\mathcal E = -\dfrac{d\Phi_B}{dt}, \; \mathcal E = B\ell v">$$\mathcal E = -\frac{d\Phi_B}{dt} \qquad \mathcal E = B\ell v$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="U_L = \tfrac12 LI^2, \; \omega_{LC} = \dfrac{1}{\sqrt{LC}}">$$U_L = \tfrac{1}{2}LI^2 \qquad \omega_{LC} = \frac{1}{\sqrt{LC}}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\oint\vec B\cdot d\vec l = \mu_0 I + \mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}, \; c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}}">$$\oint\vec B\cdot d\vec l = \mu_0 I + \mu_0\varepsilon_0\frac{d\Phi_E}{dt} \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}$$<button class="copy-btn">复制</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 常用常数 ================= -->
+<section id="cat-const">
+  <h2 class="section-title">常用物理常数 <span class="en">Constants</span></h2>
+  <p class="section-sub">考试公式表会提供，平时计算请熟记数量级</p>
+  <div class="formula-grid">
+    <div class="f-group" data-cat="all" data-key="常数 g G k e c 普朗克 电子质量">
+      <h4>力学与电磁常数 <span class="en">Mechanics &amp; E&amp;M</span></h4>
+      <div class="formula-box" data-tex="g = 9.8\ \mathrm{m/s^2}, \; G = 6.67\times10^{-11}\ \mathrm{N\cdot m^2/kg^2}">$$g = 9.8\ \mathrm{m/s^2} \qquad G = 6.67\times10^{-11}\ \mathrm{N\cdot m^2/kg^2}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="k = 8.99\times10^9\ \mathrm{N\cdot m^2/C^2}, \; \varepsilon_0 = 8.85\times10^{-12}\ \mathrm{C^2/(N\cdot m^2)}">$$k = 8.99\times10^{9} \qquad \varepsilon_0 = 8.85\times10^{-12}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\cdot m/A}, \; e = 1.60\times10^{-19}\ \mathrm{C}">$$\mu_0 = 4\pi\times10^{-7} \qquad e = 1.60\times10^{-19}\ \mathrm{C}$$<button class="copy-btn">复制</button></div>
+    </div>
+    <div class="f-group" data-cat="all" data-key="常数 光速 普朗克 阿伏伽德罗 玻尔兹曼 电子 质子 质量">
+      <h4>近代物理常数 <span class="en">Modern Physics</span></h4>
+      <div class="formula-box" data-tex="c = 3.00\times10^8\ \mathrm{m/s}, \; h = 6.63\times10^{-34}\ \mathrm{J\cdot s}">$$c = 3.00\times10^{8}\ \mathrm{m/s} \qquad h = 6.63\times10^{-34}\ \mathrm{J\cdot s}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="m_e = 9.11\times10^{-31}\ \mathrm{kg}, \; m_p = 1.67\times10^{-27}\ \mathrm{kg}">$$m_e = 9.11\times10^{-31}\ \mathrm{kg} \qquad m_p = 1.67\times10^{-27}\ \mathrm{kg}$$<button class="copy-btn">复制</button></div>
+      <div class="formula-box" data-tex="hc = 1240\ \mathrm{eV\cdot nm}, \; 1\ \mathrm{eV} = 1.60\times10^{-19}\ \mathrm{J}">$$hc = 1240\ \mathrm{eV\cdot nm} \qquad 1\ \mathrm{eV} = 1.60\times10^{-19}\ \mathrm{J}$$<button class="copy-btn">复制</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · 通用公式大全 · 点击公式块右上角「复制」获取 LaTeX 源码</p>
+    <p style="margin-top:6px">打印时可先点科目筛选只打印目标科目；正式考试会提供官方公式表。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+<script>
+/* ===== 本页专用：科目筛选 + 关键词过滤 ===== */
+(function(){
+  const chips = document.querySelectorAll('.chip');
+  const input = document.getElementById('filterInput');
+  const groups = document.querySelectorAll('.f-group');
+  let cat = 'all';
+  function apply(){
+    const q = input.value.trim().toLowerCase();
+    groups.forEach(g => {
+      const okCat = (cat === 'all' || g.dataset.cat === cat);
+      const hay = (g.textContent + ' ' + (g.dataset.key||'')).toLowerCase();
+      const okKey = !q || hay.includes(q);
+      g.classList.toggle('f-hidden', !(okCat && okKey));
+    });
+    // 隐藏整组都不可见的科目标题
+    document.querySelectorAll('main section').forEach(sec => {
+      if(!sec.querySelector('.f-group')) return;
+      const anyVisible = [...sec.querySelectorAll('.f-group')].some(g => !g.classList.contains('f-hidden'));
+      sec.classList.toggle('f-hidden', !anyVisible);
+    });
+  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    cat = c.dataset.cat;
+    apply();
+  }));
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>备考指南 | 分值分布·容错分·答题技巧·扣分点 | AP物理备考站</title>
+<meta name="description" content="AP物理备考指南：2025-2026最新分数分布、FRQ分值结构、容错分估计、考场时间分配与答题技巧、常见扣分点总结。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html" class="active">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › 备考指南 <span class="en">Exam-Day Playbook</span></div>
+    <h1>备考指南：分值 · 容错 · 技巧 · 避坑 <span class="en">Scores, Strategy &amp; Pitfalls</span></h1>
+    <p>数据更新至 2026 年官方分数分布。掌握判分规则，就是把同样的知识水平兑换成更高的分数。
+    <span class="en">Updated with the 2026 official score distributions. Knowing the grading rules converts the same knowledge into a higher score.</span></p>
+    <div class="hero-badges">
+      <span>混合机考：MCQ 机考 Bluebook + FRQ 手写答题册</span>
+      <span>全程可用计算器</span>
+      <span>答错不扣分，不留空题</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#structure">分值结构</a>
+  <a href="#distributions">最新分数分布</a>
+  <a href="#cutoff">容错分估计</a>
+  <a href="#strategy">考场答题技巧</a>
+  <a href="#pitfalls">常见扣分点</a>
+  <a href="#timeline">备考时间线</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 分值结构 ================= -->
+<section id="structure">
+  <h2 class="section-title">考试结构与分值分布 <span class="en">Exam Structure</span></h2>
+  <p class="section-sub">2025 年起四科统一结构（物理 1/2 与 C 两科均为完整 3 小时考试）。</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>部分</th><th>题量与时长</th><th>原始分</th><th>权重</th><th>说明</th></tr>
+      <tr><td>选择题 MCQ</td><td>40 题 / 80 分钟</td><td>40 分（每题 1 分）</td><td>50%</td><td>单选，答错不扣分，Bluebook 机考</td></tr>
+      <tr><td>自由作答 FRQ</td><td>4 题 / 100 分钟</td><td>40 分</td><td>50%</td><td>纸质答题册手写，按评分细则逐步给分</td></tr>
+      <tr><td>合计</td><td>3 小时</td><td>80 分</td><td>100%</td><td>再按当年曲线转换为 1–5 分</td></tr>
+    </table>
+  </div>
+  <div class="compare-wrap" style="margin-top:14px">
+    <table class="compare">
+      <tr><th>FRQ 题型（固定顺序）</th><th>分值</th><th>考查重点</th><th>对应本站模板</th></tr>
+      <tr><td>Q1 数学演算 Mathematical Routines</td><td>10 分</td><td>公式推导 + 数值计算</td><td><a href="physics2.html#frq-template">FRQ 模板·题型一</a></td></tr>
+      <tr><td>Q2 表征转换 Translation Between Representations</td><td>12 分</td><td>图↔图、图↔文字/公式转换</td><td><a href="physics2.html#frq-template">FRQ 模板·题型二</a></td></tr>
+      <tr><td>Q3 实验设计与分析 Experimental Design &amp; Analysis</td><td>10 分</td><td>设计、线性化、误差分析</td><td><a href="labs.html">实验专项</a></td></tr>
+      <tr><td>Q4 定性定量转换 Qualitative/Quantitative Translation</td><td>8 分</td><td>文字推理 + 方程论证 + 一致性</td><td><a href="physics2.html#frq-template">FRQ 模板·题型四</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 最新分数分布 ================= -->
+<section id="distributions">
+  <h2 class="section-title">最新官方分数分布 <span class="en">Score Distributions</span></h2>
+  <p class="section-sub">数据来源：College Board 官方发布（2026 年 7 月最新公布 + 2025 年完整数据）。新考纲实施后四科 5 分率显著提升。</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>科目</th><th>年份</th><th>5 分</th><th>4 分</th><th>3 分</th><th>2 分</th><th>1 分</th><th>3+ 通过率</th></tr>
+      <tr><td rowspan="2">AP 物理 1</td><td><strong>2026</strong></td><td>19%</td><td>24%</td><td>25%</td><td>15%</td><td>17%</td><td>68%</td></tr>
+      <tr><td>2025</td><td>19.8%</td><td>24.7%</td><td>22.9%</td><td>13.4%</td><td>19.2%</td><td>67.3%</td></tr>
+      <tr><td rowspan="2">AP 物理 2</td><td><strong>2026</strong></td><td>20%</td><td>29%</td><td>23%</td><td>21%</td><td>7%</td><td>72%</td></tr>
+      <tr><td>2025</td><td>21.8%</td><td>28.8%</td><td>22.0%</td><td>20.2%</td><td>7.0%</td><td>72.6%</td></tr>
+      <tr><td rowspan="2">AP 物理 C：力学</td><td><strong>2026</strong></td><td>20%</td><td>25%</td><td>27%</td><td>17%</td><td>11%</td><td>72%</td></tr>
+      <tr><td>2025</td><td>21.7%</td><td>24.0%</td><td>27.5%</td><td>16.0%</td><td>10.8%</td><td>73.2%</td></tr>
+      <tr><td rowspan="2">AP 物理 C：电磁</td><td><strong>2026</strong></td><td>24%</td><td>24%</td><td>27%</td><td>17%</td><td>8%</td><td>75%</td></tr>
+      <tr><td>2025</td><td>25.2%</td><td>23.7%</td><td>24.1%</td><td>17.8%</td><td>9.2%</td><td>72.9%</td></tr>
+    </table>
+  </div>
+  <p style="margin-top:10px;font-size:.85rem;color:var(--text-secondary)">对比：改革前的 2024 年物理 1 的 5 分率仅 10.2%、通过率 47.3%——新考纲（40 MCQ + 4 FRQ + 更充足时间）对认真备考的学生明显更友好。</p>
+</section>
+
+<!-- ================= 容错分估计 ================= -->
+<section id="cutoff">
+  <h2 class="section-title">容错分：拿 5 分需要对多少？<span class="en">Estimated Cutoffs</span></h2>
+  <p class="section-sub">⚠️ College Board 不公布官方分数线，以下为基于历年数据的<strong>经验估计</strong>（每年随试卷难度微调），用于设定刷题目标。</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>目标分数</th><th>合成原始分（满分 80）</th><th>折合参考组合</th><th>容错空间</th></tr>
+      <tr><td><strong>5 分</strong></td><td>约 50–58 分（63–72%）</td><td>例：MCQ 对 33/40 + FRQ 拿 24/40</td><td>可错 7 道 MCQ，FRQ 每题平均丢 4 分</td></tr>
+      <tr><td><strong>4 分</strong></td><td>约 38–50 分（48–63%）</td><td>例：MCQ 对 26/40 + FRQ 拿 16/40</td><td>容错相当宽，FRQ 写满步骤分即可</td></tr>
+      <tr><td><strong>3 分</strong></td><td>约 28–38 分（35–48%）</td><td>例：MCQ 对 20/40 + FRQ 拿 12/40</td><td>只做对一半也能通过</td></tr>
+    </table>
+  </div>
+  <details class="panel" style="margin-top:12px">
+    <summary>这个表告诉我们什么？<span class="en">Key Insight</span></summary>
+    <div class="panel-body">
+      <p>① <strong>FRQ 是最划算的投资</strong>：即使最终答案算错，原理+公式+代入三步通常能拿到一题 60–70% 的分；空着不写才是 0 分。<br>
+      ② <strong>MCQ 不必全对</strong>：冲 5 允许错 6–8 题，遇到卡壳题果断标记跳过，把时间留给能拿分的题。<br>
+      ③ <strong>Q2（12 分）分值最大</strong>：表征转换题值得分配最多时间（约 28–30 分钟）。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 考场答题技巧 ================= -->
+<section id="strategy">
+  <h2 class="section-title">考场答题技巧 <span class="en">Test-Day Strategy</span></h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>环节</th><th>技巧</th><th>原因</th></tr>
+      <tr><td>MCQ 时间</td><td>平均 2 分钟/题；先做全卷快速过一遍拿"送分题"，标记难题二刷</td><td>80 分钟 40 题，卡 3 分钟以上的题先跳</td></tr>
+      <tr><td>MCQ 估算</td><td>数量级估算 + 极限检验（如 θ→0、M→0）快速排错</td><td>AP 选项常设"公式用错但形式像"的干扰项</td></tr>
+      <tr><td>MCQ 猜题</td><td>绝不空题：答错不扣分，排除后从剩余选项猜</td><td>期望值恒正</td></tr>
+      <tr><td>FRQ 时间</td><td>建议 Q1≈23min、Q2≈30min、Q3≈25min、Q4≈18min，留 4 分钟检查单位</td><td>按分值配比（10/12/10/8）</td></tr>
+      <tr><td>FRQ 书写</td><td>先写物理原理的英文句子，再写原始公式，最后代数值；每题分小问对应作答、标清 (a)(b)(c)</td><td>阅卷老师按得分点找答案，清晰的结构=白送分</td></tr>
+      <tr><td>FRQ 跳步</td><td>某小问算不出，用"假设上问结果为 X"继续后面小问</td><td>后续小问按你的假设值判分，照样得分</td></tr>
+      <tr><td>有效数字</td><td>答案保留 2–3 位有效数字，中间步骤多保留 1 位</td><td>明显离谱的有效数字可能被扣答案分</td></tr>
+      <tr><td>单位与方向</td><td>每个最终答案必带单位；矢量必写方向</td><td>AP 评分细则中单独占分</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 常见扣分点 ================= -->
+<section id="pitfalls">
+  <h2 class="section-title">常见扣分点总结 <span class="en">Common Point-Losers</span></h2>
+  <p class="section-sub">整理自历年 Chief Reader 报告与评分细则的高频失分行为，考前逐条自查。</p>
+
+  <details class="panel">
+    <summary>书写与格式类 <span class="en">Writing &amp; Format</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li>直接写数字答案，没有公式与原理——最多得 1 分答案分，丢全部过程分</li>
+        <li>推导中间跳步过多，阅卷找不到对应得分点</li>
+        <li>漏单位、漏方向；把 $\vec E$（矢量）与 $V$（标量）混写</li>
+        <li>作图题不标坐标轴物理量和单位、用"连点成线"代替最佳拟合线</li>
+      </ul>
+    </div>
+  </details>
+  <details class="panel">
+    <summary>概念理解类 <span class="en">Conceptual</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li>向心力在 FBD 里画成"额外的力"——应向心力是合力，不是新的力</li>
+        <li>碰撞题默认动能守恒（只有弹性碰撞才守恒）</li>
+        <li>高斯定理不写对称性声明直接套公式（C 电磁必扣）</li>
+        <li>楞次定律只答方向不答"阻碍变化"的理由（FRQ 解释分丢失）</li>
+        <li>热力学 $W$ 符号用错约定（AP：$W$ 为对气体做的功）</li>
+      </ul>
+    </div>
+  </details>
+  <details class="panel">
+    <summary>实验题专项类 <span class="en">Lab-Specific</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li>误差分析只写"仪器不精确"，不写影响方向与原因——不得误差分</li>
+        <li>不做线性化，直接对原始非线性数据谈"斜率"</li>
+        <li>设计步骤缺"多次测量取平均"或"控制变量"声明</li>
+        <li>斜率求物理量时不写理论公式对应（如 $g = 4\pi^2/\text{slope}$ 的来历）</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 备考时间线 ================= -->
+<section id="timeline">
+  <h2 class="section-title">备考时间线建议 <span class="en">Study Timeline</span></h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>阶段</th><th>时间</th><th>任务</th><th>目标</th></tr>
+      <tr><td>一轮：知识覆盖</td><td>考前 4–6 个月</td><td>按本站专题页逐章学习 + 每章仿真题；AP Classroom 单元 MCQ</td><td>MCQ 正确率 ≥ 65%</td></tr>
+      <tr><td>二轮：真题突破</td><td>考前 1.5–3 个月</td><td>按<a href="past-papers.html">真题库</a>索引刷近 10 年 FRQ，对照评分细则自批；整理错题归因</td><td>FRQ 平均拿 60% 分</td></tr>
+      <tr><td>三轮：全真模考</td><td>考前 2–4 周</td><td>整套限时模考 2–3 次（80min MCQ + 100min FRQ）；背诵<a href="formulas.html">公式库</a>高频式</td><td>合成原始分稳定过 5 分线</td></tr>
+      <tr><td>考前 48 小时</td><td>最后两天</td><td>只看错题本 + 扣分点清单 + FRQ 话术；不做新题；检查计算器电量</td><td>稳定心态，肌肉记忆话术</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · 备考指南 · 分数分布数据来源：College Board 官方 Score Distributions</p>
+    <p style="margin-top:6px">容错分为经验估计非官方数据；最新考纲变动请以 College Board 当年公告为准。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

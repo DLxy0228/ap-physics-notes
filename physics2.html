@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理2 专题 | 核心考点+FRQ模板 | AP物理备考站</title>
+<meta name="description" content="AP物理2核心考点：热力学、电场电势、电路、磁场电磁感应、波与光学、近代物理，附FRQ标准答题步骤模板。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html" class="active">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › AP 物理 2 专题 <span class="en">AP Physics 2</span></div>
+    <h1>AP 物理 2 核心考点精讲 <span class="en">Core Topics &amp; FRQ Templates</span></h1>
+    <p>对标 2024–25 新版考纲（流体已移至物理 1，本科目聚焦热、电、磁、光、近代物理）。每章配核心考点与典型例题，文末附四类 FRQ 标准答题步骤模板。
+    <span class="en">Covers thermodynamics, electrostatics, circuits, magnetism, optics and modern physics, with standardized FRQ writing templates.</span></p>
+    <div class="hero-badges">
+      <span>MCQ 40题 / 80分钟 / 50%</span>
+      <span>FRQ 4题 / 100分钟 / 50%</span>
+      <span>代数+三角 · 无微积分 Algebra-based</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#thermo">① 热力学</a>
+  <a href="#electro">② 电场与电势</a>
+  <a href="#circuits">③ 电路</a>
+  <a href="#magnetism">④ 磁场电磁感应</a>
+  <a href="#optics">⑤ 波与光学</a>
+  <a href="#modern">⑥ 近代物理</a>
+  <a href="#frq-template">⑦ FRQ模板</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 第一章 热力学 ================= -->
+<section id="thermo">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>① 热力学 Thermodynamics <span class="en">Unit 9 · MCQ 权重约 15–18%</span></h3>
+      <span class="unit-tag">理想气体定律 + 热一律 + PV 图是三大支柱</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>理想气体状态方程 $PV = nRT = Nk_B T$；温度是分子平均动能的量度 $\bar K = \tfrac32 k_B T$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>热力学第一定律 $\Delta U = Q + W$（AP 约定：$W$ 为<strong>对气体做的功</strong>；气体膨胀对外做功时 $W$ 为负）<span class="badge badge-err">⚠️符号约定最易丢分</span></li>
+        <li>PV 图：曲线下面积 = 气体对外做功；等温/等压/等容/绝热四过程辨析 <span class="badge badge-hot">🔥必考</span><span class="en"> — area under the curve = work done BY the gas</span></li>
+        <li>热机效率 $e = |W|/|Q_H|$；熵与热二律：孤立系统熵不减，热不能自发从低温传向高温</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="PV = nRT, \quad \Delta U = Q + W, \quad W = -P\Delta V">
+        $$PV = nRT \qquad \Delta U = Q + W \qquad W = -P\Delta V\ (\text{等压})$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 热一律符号</span>
+          <p><strong>Q:</strong> A gas absorbs $500\ \mathrm{J}$ of heat and expands, doing $300\ \mathrm{J}$ of work on the surroundings. What is $\Delta U$ of the gas?</p>
+          <p class="zh">某气体吸热 $500\ \mathrm{J}$，同时膨胀对外做功 $300\ \mathrm{J}$，气体内能变化 $\Delta U$ 为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li class="correct">(A) $+200\ \mathrm{J}$ ✓</li>
+          <li>(B) $+800\ \mathrm{J}$</li>
+          <li>(C) $-200\ \mathrm{J}$</li>
+          <li>(D) $-800\ \mathrm{J}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: A</strong></div>
+        <div class="solution">
+          <ol>
+            <li>AP 约定 $\Delta U = Q + W$，其中 $W$ 是<strong>对气体</strong>做的功。气体对外做功 $300\ \mathrm{J}$ → $W = -300\ \mathrm{J}$。
+              <span class="step-en">W is work done ON the gas; gas does 300 J of work → W = −300 J.</span></li>
+            <li>$\Delta U = 500 + (-300) = +200\ \mathrm{J}$，内能增加。<span class="step-en">ΔU = 500 − 300 = +200 J.</span></li>
+            <li>口诀："吸热为正、膨胀为负（对气体的功）"。<span class="step-en">Heat in = positive; expansion = negative work on gas.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <details class="panel">
+        <summary>四种热力学过程速查表 <span class="en">Four Thermodynamic Processes</span></summary>
+        <div class="panel-body">
+          <div class="compare-wrap">
+            <table class="compare">
+              <tr><th>过程</th><th>不变量</th><th>$Q$</th><th>$W$(对气体)</th><th>$\Delta U$</th></tr>
+              <tr><td>等温 Isothermal</td><td>$T$</td><td>$=-W$</td><td>$\ne 0$</td><td>$=0$（理想气体）</td></tr>
+              <tr><td>等压 Isobaric</td><td>$P$</td><td>$nC_P\Delta T$</td><td>$-P\Delta V$</td><td>$nC_V\Delta T$</td></tr>
+              <tr><td>等容 Isochoric</td><td>$V$</td><td>$=\Delta U$</td><td>$0$</td><td>$nC_V\Delta T$</td></tr>
+              <tr><td>绝热 Adiabatic</td><td>无热交换</td><td>$0$</td><td>$=\Delta U$</td><td>$=-W_{by}$</td></tr>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二章 电场与电势 ================= -->
+<section id="electro">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>② 电场与电势 Electric Force, Field &amp; Potential <span class="en">Unit 10 · 权重约 15–18%</span></h3>
+      <span class="unit-tag">场与势的区分是本章灵魂</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>库仑定律 $F = k\dfrac{|q_1 q_2|}{r^2}$，矢量叠加 <span class="badge badge-hot">🔥必考</span></li>
+        <li>电场 $E = F/q$（对正检验电荷定义）；点电荷 $E = kq/r^2$；电场线从高电势指向低电势</li>
+        <li>电势 $V = kq/r$ 是<strong>标量</strong>，直接代数相加；电势能 $U = qV$ <span class="badge badge-err">⚠️易错：$E$ 矢量、$V$ 标量，叠加规则不同</span></li>
+        <li>电场力做功 $W = -q\Delta V$；正电荷顺电场线方向电势能降低 <span class="badge badge-hot">🔥必考</span></li>
+        <li>静电平衡导体：内部 $E=0$，整个导体等势，电荷分布在外表面</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="F = \dfrac{k q_1 q_2}{r^2}, \quad E = \dfrac{F}{q}, \quad V = \dfrac{kq}{r}, \quad U = qV, \quad E = -\dfrac{\Delta V}{\Delta x}">
+        $$F = \frac{k q_1 q_2}{r^2} \qquad E = \frac{F}{q} \qquad V = \frac{kq}{r} \qquad U = qV \qquad E = -\frac{\Delta V}{\Delta x}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 场与势叠加（经典易错）</span>
+          <p><strong>Q:</strong> Two point charges $+Q$ and $-Q$ are placed at $(-d, 0)$ and $(+d, 0)$. At the origin, the electric field and electric potential are:</p>
+          <p class="zh">点电荷 $+Q$、$-Q$ 分别位于 $(-d,0)$、$(+d,0)$，则原点处的电场强度与电势分别为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $E=0$，$V=0$</li>
+          <li class="correct">(B) $E\ne 0$（指向 $-Q$），$V=0$ ✓</li>
+          <li>(C) $E=0$，$V\ne 0$</li>
+          <li>(D) $E\ne 0$，$V\ne 0$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>电势是标量：$V = kQ/d + k(-Q)/d = 0$。<span class="step-en">V is scalar: kQ/d + (−kQ/d) = 0.</span></li>
+            <li>电场是矢量：$+Q$ 在原点产生的场指向 $+x$，$-Q$ 产生的场也指向 $+x$（指向负电荷），两者同向叠加不为零。
+              <span class="step-en">Both field vectors point toward +x (toward the negative charge), so they add.</span></li>
+            <li>口诀："势可消、场看方向"——等量异号电荷中垂面上 $V=0$ 但 $E$ 一般不为零。
+              <span class="step-en">On the perpendicular bisector of a dipole, V = 0 but E ≠ 0.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第三章 电路 ================= -->
+<section id="circuits">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>③ 电路 Electric Circuits <span class="en">Unit 11 · 权重约 15–18% · FRQ 高频</span></h3>
+      <span class="unit-tag">串并联等效 + 基尔霍夫定律 + 功率</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>欧姆定律 $V = IR$；电阻 $R = \rho L/A$：越长越细电阻越大 <span class="badge badge-hot">🔥必考</span></li>
+        <li>串联：电流相同、分压，$R_{eq} = R_1+R_2$；并联：电压相同、分流，$\dfrac{1}{R_{eq}} = \dfrac{1}{R_1}+\dfrac{1}{R_2}$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>基尔霍夫：节点电流守恒 $\sum I_{in} = \sum I_{out}$；回路电压和为零 $\sum \Delta V = 0$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>电功率 $P = IV = I^2 R = V^2/R$：问"哪个灯亮"本质是比实际功率 <span class="badge badge-err">⚠️易错</span></li>
+        <li>电容：$Q = CV$，并联板 $C = \varepsilon_0 A/d$；充满电后相当于断路</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="V = IR, \quad P = IV = I^2R, \quad R = \rho L/A, \quad Q = CV">
+        $$V = IR \qquad P = IV = I^2 R = \frac{V^2}{R} \qquad R = \rho\frac{L}{A} \qquad Q = CV$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 灯泡亮度（FRQ 也常考）</span>
+          <p><strong>Q:</strong> Two identical resistors are connected first in series, then in parallel, to the same ideal battery. The total power dissipated in parallel is ___ that in series.</p>
+          <p class="zh">两个相同电阻先串联、再并联，接在同一理想电源上。并联时的总功率是串联时的多少倍？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $1/2$ 倍</li>
+          <li>(B) $2$ 倍</li>
+          <li class="correct">(C) $4$ 倍 ✓</li>
+          <li>(D) 相同</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>串联 $R_s = 2R$；并联 $R_p = R/2$。<span class="step-en">Series: 2R; parallel: R/2.</span></li>
+            <li>同一电源 $V$ 不变，用 $P = V^2/R$：$P_p/P_s = R_s/R_p = 2R/(R/2) = 4$。
+              <span class="step-en">Same V, use P = V²/R: ratio = 2R ÷ (R/2) = 4.</span></li>
+            <li>选公式技巧：电压相同比功率用 $V^2/R$；电流相同比功率用 $I^2R$。
+              <span class="step-en">Same voltage → V²/R; same current → I²R.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第四章 磁场与电磁感应 ================= -->
+<section id="magnetism">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>④ 磁场与电磁感应 Magnetism &amp; Electromagnetic Induction <span class="en">Unit 12 · 权重约 12–15%</span></h3>
+      <span class="unit-tag">右手定则贯穿全章</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>洛伦兹力 $F = qvB\sin\theta$：方向由<strong>右手定则</strong>判断（负电荷反向）；磁场力不做功（始终 ⊥ 速度）<span class="badge badge-hot">🔥必考</span></li>
+        <li>带电粒子在匀强磁场中做圆周运动：$r = \dfrac{mv}{qB}$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>载流导线受力 $F = ILB\sin\theta$；长直导线磁场 $B = \dfrac{\mu_0 I}{2\pi r}$</li>
+        <li>磁通量 $\Phi_B = BA\cos\theta$；法拉第定律 $\mathcal{E} = -\Delta\Phi_B/\Delta t$；楞次定律：感应效果总是<strong>阻碍</strong>磁通量变化 <span class="badge badge-hot">🔥必考</span><span class="en"> — Lenz's law: induced effects oppose the change</span></li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="F = qvB\sin\theta, \quad r = \dfrac{mv}{qB}, \quad \Phi_B = BA\cos\theta, \quad \mathcal{E} = -\dfrac{\Delta\Phi_B}{\Delta t}">
+        $$F = qvB\sin\theta \qquad r = \frac{mv}{qB} \qquad \Phi_B = BA\cos\theta \qquad \mathcal{E} = -\frac{\Delta\Phi_B}{\Delta t}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 楞次定律</span>
+          <p><strong>Q:</strong> A bar magnet's north pole is pushed toward a loop. Viewed from the magnet side, the induced current in the loop flows:</p>
+          <p class="zh">条形磁铁 N 极向一线圈靠近。从磁铁一侧观察，线圈中感应电流方向为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li class="correct">(A) 逆时针 Counterclockwise ✓</li>
+          <li>(B) 顺时针 Clockwise</li>
+          <li>(C) 无电流</li>
+          <li>(D) 先顺后逆</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: A</strong></div>
+        <div class="solution">
+          <ol>
+            <li>N 极靠近 → 穿过线圈向"远离观察者"方向的磁通量增大。<span class="step-en">Flux pointing away from viewer increases.</span></li>
+            <li>楞次定律：感应电流要产生<strong>指向观察者</strong>的磁场来反抗增大 → 右手定则得逆时针。
+              <span class="step-en">Induced current creates field toward viewer → counterclockwise.</span></li>
+            <li>口诀"来拒去留"：磁铁靠近时线圈呈现同名磁极（排斥），远离时呈现异名磁极（吸引）。
+              <span class="step-en">Approaching magnet is repelled; receding magnet is attracted.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第五章 波与光学 ================= -->
+<section id="optics">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑤ 波与光学 Waves &amp; Optics <span class="en">Units 13–14 · 权重约 12–18%</span></h3>
+      <span class="unit-tag">几何光学 + 物理光学（干涉衍射）</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>波速 $v = f\lambda$；由介质决定，与频率无关 <span class="badge badge-err">⚠️易错：同一介质中频率变则波长变、波速不变</span></li>
+        <li>折射 $n_1\sin\theta_1 = n_2\sin\theta_2$；全反射临界角 $\sin\theta_c = n_2/n_1$（光密→光疏才可能发生）<span class="badge badge-hot">🔥必考</span></li>
+        <li>薄透镜/球面镜 $\dfrac{1}{f} = \dfrac{1}{d_o} + \dfrac{1}{d_i}$，放大率 $m = -d_i/d_o$；符号规则是重灾区 <span class="badge badge-err">⚠️易错</span></li>
+        <li>双缝干涉 $d\sin\theta = m\lambda$（明纹）；单缝衍射 $a\sin\theta = m\lambda$（暗纹）——一明一暗正好相反 <span class="badge badge-hot">🔥必考</span></li>
+        <li>驻波：两端固定 $L = n\lambda/2$；开管同、闭管 $L = (2n-1)\lambda/4$</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="v = f\lambda, \quad n_1\sin\theta_1 = n_2\sin\theta_2, \quad \dfrac{1}{f} = \dfrac{1}{d_o}+\dfrac{1}{d_i}, \quad d\sin\theta = m\lambda">
+        $$v = f\lambda \qquad n_1\sin\theta_1 = n_2\sin\theta_2 \qquad \frac{1}{f} = \frac{1}{d_o}+\frac{1}{d_i} \qquad d\sin\theta = m\lambda$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 双缝干涉</span>
+          <p><strong>Q:</strong> In a double-slit experiment, if the slit separation $d$ is decreased, the spacing between bright fringes on the screen will:</p>
+          <p class="zh">双缝干涉实验中，若双缝间距 $d$ 减小，则屏上明纹间距将：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 变小</li>
+          <li class="correct">(B) 变大 ✓</li>
+          <li>(C) 不变</li>
+          <li>(D) 无法判断</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>小角度近似下条纹间距 $\Delta y = \dfrac{\lambda L}{d}$。<span class="step-en">Fringe spacing Δy = λL/d.</span></li>
+            <li>$d \downarrow \Rightarrow \Delta y \uparrow$，反比关系。<span class="step-en">Δy is inversely proportional to d.</span></li>
+            <li>同类结论：$\lambda$ 越大（红光＞紫光）条纹越宽；屏越远 $L$ 越大条纹越宽。
+              <span class="step-en">Longer wavelength or longer screen distance → wider spacing.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第六章 近代物理 ================= -->
+<section id="modern">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑥ 近代物理 Modern Physics <span class="en">Unit 15 · 权重约 12–15%</span></h3>
+      <span class="unit-tag">光电效应 + 能级跃迁 + 核反应</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>光电效应：$K_{max} = hf - \phi$；存在截止频率，光强只影响光电子<strong>数量</strong>不影响其动能 <span class="badge badge-hot">🔥必考</span><span class="en"> — intensity affects the NUMBER of photoelectrons, frequency affects their ENERGY</span></li>
+        <li>光子能量 $E = hf = hc/\lambda$；玻尔模型能级跃迁：$\Delta E = hf$，高能级→低能级放光子 <span class="badge badge-hot">🔥必考</span></li>
+        <li>核反应守恒律：质量数 $A$ 守恒、电荷数 $Z$ 守恒；质量亏损 $E = \Delta m c^2$</li>
+        <li>半衰期：$N = N_0(1/2)^{t/T_{1/2}}$；α/β/γ 衰变特征对比 <span class="badge badge-err">⚠️易错</span></li>
+        <li>波粒二象性：$\lambda = h/(mv)$（德布罗意波长）</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="E = hf = \dfrac{hc}{\lambda}, \quad K_{max} = hf - \phi, \quad E = \Delta m c^2, \quad \lambda = \dfrac{h}{mv}">
+        $$E = hf = \frac{hc}{\lambda} \qquad K_{\max} = hf - \phi \qquad E = \Delta m c^2 \qquad \lambda = \frac{h}{mv}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 光电效应（概念辨析）</span>
+          <p><strong>Q:</strong> Light above the threshold frequency shines on a metal. If the light intensity is increased (frequency unchanged), what happens?</p>
+          <p class="zh">高于截止频率的光照射金属。若只增大光强（频率不变），将发生什么？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 光电子最大动能增大</li>
+          <li class="correct">(B) 单位时间逸出的光电子数增多 ✓</li>
+          <li>(C) 截止电压增大</li>
+          <li>(D) 逸出功减小</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$K_{max} = hf - \phi$：频率不变 → 单个光电子最大动能不变（A、C 错）。<span class="step-en">Kmax depends only on frequency.</span></li>
+            <li>光强增大 = 单位时间光子数增多 → 打出的光电子数增多。<span class="step-en">Higher intensity = more photons = more electrons.</span></li>
+            <li>逸出功 $\phi$ 是材料属性，不随光改变（D 错）。<span class="step-en">Work function is a material property.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <details class="panel">
+        <summary>α / β / γ 衰变对比 <span class="en">Decay Types</span></summary>
+        <div class="panel-body">
+          <div class="compare-wrap">
+            <table class="compare">
+              <tr><th>类型</th><th>放出粒子</th><th>质量数 A</th><th>电荷数 Z</th><th>穿透力</th></tr>
+              <tr><td>α 衰变</td><td>氦核 $_2^4\mathrm{He}$</td><td>−4</td><td>−2</td><td>最弱（纸可挡）</td></tr>
+              <tr><td>β⁻ 衰变</td><td>电子 $e^-$</td><td>不变</td><td>+1</td><td>中等（铝板）</td></tr>
+              <tr><td>γ 衰变</td><td>高能光子</td><td>不变</td><td>不变</td><td>最强（铅/混凝土）</td></tr>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第七章 FRQ 模板 ================= -->
+<section id="frq-template">
+  <h2 class="section-title">FRQ 标准答题步骤模板 <span class="en">FRQ Writing Templates</span></h2>
+  <p class="section-sub">新版考试 4 道 FRQ 各对应一种固定题型（每题 10 分）。以下为逐句得分句式模板——<strong>英文句子可直接默写到答卷上</strong>，按 AP 阅卷"得分点"设计。<span class="en">The 4 FRQs follow fixed formats; the English sentences below are ready-to-use scoring phrases.</span></p>
+
+  <details class="panel" open>
+    <summary>题型一：数学演算题 Mathematical Routines (MR) <span class="en">约 10 分</span></summary>
+    <div class="panel-body">
+      <p><strong>步骤模板 Steps：</strong>① 写原理 → ② 写原始公式 → ③ 代数变形 → ④ 代数值 → ⑤ 答案+单位+方向。</p>
+      <ul class="kpoint">
+        <li>原理句："By conservation of energy, the initial potential energy equals the final kinetic energy."（由能量守恒……）——得<strong>原理分</strong></li>
+        <li>公式句：先写 $mgh = \tfrac12 mv^2$ 再变形 $v = \sqrt{2gh}$——得<strong>公式分</strong>（直接写结果式不给公式分）</li>
+        <li>代入句："Substituting $h = 5\ \mathrm{m}$ and $g = 9.8\ \mathrm{m/s^2}$…"——得<strong>代入分</strong></li>
+        <li>结论句："Therefore $v = 9.9\ \mathrm{m/s}$, directed horizontally to the right."——得<strong>答案+单位分</strong></li>
+      </ul>
+      <p style="color:var(--text-secondary);font-size:.85rem">⚠️ 扣分点：漏单位、漏方向（矢量）、跳步直接写数字、有效数字明显离谱。</p>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>题型二：表征转换题 Translation Between Representations (TBR)</summary>
+    <div class="panel-body">
+      <p><strong>步骤模板 Steps：</strong>① 明确两种表征的对应关系 → ② 逐特征转换（斜率/面积/正负）→ ③ 标注坐标轴与关键点 → ④ 文字解释一致性。</p>
+      <ul class="kpoint">
+        <li>"The slope of the position–time graph represents velocity, so the velocity graph should be a horizontal line at $+2\ \mathrm{m/s}$."（斜率对应句）</li>
+        <li>"The area under the $F$–$x$ curve equals the work done on the object."（面积对应句）</li>
+        <li>"When the potential difference is doubled, the electric field doubles because $E = -\Delta V/\Delta x$, so the new graph has twice the slope."（比例推理句）——得<strong>关系分</strong></li>
+        <li>作图要求：直线用直尺画、标注坐标轴物理量与单位、关键点标数值——得<strong>作图分</strong></li>
+      </ul>
+      <p style="color:var(--text-secondary);font-size:.85rem">⚠️ 扣分点：只画图不写解释、两图特征自相矛盾、忘记标坐标轴。</p>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>题型三：实验设计与分析题 Experimental Design &amp; Analysis (LAB) <span class="en">详见实验专项页</span></summary>
+    <div class="panel-body">
+      <p><strong>步骤模板 Steps：</strong>① 写清测什么量、用什么仪器 → ② 控制变量 → ③ 画线性化图像 → ④ 由斜率求物理量 → ⑤ 误差分析。</p>
+      <ul class="kpoint">
+        <li>"Measure the period $T$ with a stopwatch for 10 oscillations and divide by 10 to reduce uncertainty."（减小误差操作句）——得<strong>设计分</strong></li>
+        <li>"Plot $T^2$ versus $m$. Since $T = 2\pi\sqrt{m/k}$, the slope equals $4\pi^2/k$, so $k = 4\pi^2/\text{slope}$."（线性化+斜率句）——得<strong>分析分</strong></li>
+        <li>"One source of error is ___, which would cause the measured value to be too large/small because…"（误差句必须给出方向性影响）——得<strong>误差分</strong></li>
+      </ul>
+      <p style="color:var(--text-secondary);font-size:.85rem">⚠️ 扣分点：只写"有误差"不写影响方向；图像不做线性化直接描原始数据点连线。</p>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>题型四：定性定量转换题 Qualitative/Quantitative Translation (QQT)</summary>
+    <div class="panel-body">
+      <p><strong>步骤模板 Steps：</strong>① 先用文字定性判断 → ② 写出对应方程 → ③ 分析方程中哪个量不变、哪个量变化 → ④ 得出结论并回扣定性判断。</p>
+      <ul class="kpoint">
+        <li>"Qualitatively, the brightness of bulb A should increase because…"（先给定性结论）——得<strong>定性分</strong></li>
+        <li>"Quantitatively, since the bulbs are in parallel, the voltage across each equals the battery voltage. Using $P = V^2/R$, …"（方程论证句）——得<strong>定量分</strong></li>
+        <li>"This is consistent with my qualitative reasoning above."（一致性回扣句）——得<strong>一致性分</strong></li>
+      </ul>
+      <p style="color:var(--text-secondary);font-size:.85rem">⚠️ 扣分点：定性与定量结论矛盾；只答其中一半（QQT 题必须两者都写）。</p>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · AP 物理 2 专题 · 内容对标 College Board 2024–25 考纲</p>
+    <p style="margin-top:6px">例题为真题风格仿写题；实验题完整话术见 <a href="labs.html">实验专项</a>，判分策略见 <a href="guide.html">备考指南</a>。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

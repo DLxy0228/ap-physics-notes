@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实用工具 | 单位换算·向量计算·常数表·分数换算 | AP物理备考站</title>
+<meta name="description" content="AP物理备考实用工具：单位换算器、二维向量计算器、物理常数表、分数小数互转，全部离线可用。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ===== 本页专用：工具卡片 ===== */
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:860px){.tool-grid{grid-template-columns:1fr}}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px}
+.tool-card h3{font-size:1.05rem;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--primary)}
+.tool-card label{display:block;font-size:.82rem;color:var(--text-secondary);margin:8px 0 3px}
+.tool-card select,.tool-card input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-size:.9rem;background:var(--bg);color:var(--text);outline:none}
+[data-theme="dark"] .tool-card select,[data-theme="dark"] .tool-card input{background:#151b28}
+.tool-card select:focus,.tool-card input:focus{border-color:var(--primary)}
+.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-out{margin-top:12px;background:var(--code-bg);border-left:4px solid var(--primary);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.92rem;min-height:44px}
+.tool-out strong{color:var(--primary)}
+.swap-btn{margin:6px 0;border:1px solid var(--border);background:var(--card);border-radius:7px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--text-secondary)}
+.swap-btn:hover{color:var(--primary);border-color:var(--primary)}
+table.const{width:100%;border-collapse:collapse;font-size:.88rem}
+table.const th{background:var(--primary);color:#fff;padding:8px 12px;text-align:left}
+[data-theme="dark"] table.const th{background:#243252}
+table.const td{padding:7px 12px;border-bottom:1px solid var(--border)}
+table.const tr:nth-child(even) td{background:var(--code-bg)}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html" class="active">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › 实用工具 <span class="en">Tools</span></div>
+    <h1>实用工具箱 <span class="en">Student Toolbox</span></h1>
+    <p>单位换算器、二维向量计算器、物理常数表、分数小数互转。全部在浏览器本地计算，离线可用。
+    <span class="en">Unit converter, 2-D vector calculator, constants table and fraction tools — all computed locally, offline.</span></p>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#unit">单位换算</a>
+  <a href="#vector">向量计算</a>
+  <a href="#constants">常数表</a>
+  <a href="#fraction">分数换算</a>
+</aside>
+
+<main class="container">
+<section>
+  <div class="tool-grid">
+
+    <!-- ================= 单位换算器 ================= -->
+    <div class="tool-card" id="unit">
+      <h3>📐 单位换算器 <span class="en">Unit Converter</span></h3>
+      <label>物理量类别 Category</label>
+      <select id="uCat"></select>
+      <label>数值 Value</label>
+      <input type="number" id="uVal" value="1" step="any">
+      <div class="tool-row">
+        <div><label>从 From</label><select id="uFrom"></select></div>
+        <div><label>到 To</label><select id="uTo"></select></div>
+      </div>
+      <button class="swap-btn" id="uSwap">⇄ 交换单位</button>
+      <div class="tool-out" id="uOut">—</div>
+    </div>
+
+    <!-- ================= 向量计算器 ================= -->
+    <div class="tool-card" id="vector">
+      <h3>🧭 二维向量计算器 <span class="en">2-D Vector Calculator</span></h3>
+      <div class="tool-row">
+        <div><label>向量 A：x 分量</label><input type="number" id="vAx" value="3" step="any"></div>
+        <div><label>向量 A：y 分量</label><input type="number" id="vAy" value="4" step="any"></div>
+      </div>
+      <div class="tool-row">
+        <div><label>向量 B：x 分量</label><input type="number" id="vBx" value="1" step="any"></div>
+        <div><label>向量 B：y 分量</label><input type="number" id="vBy" value="2" step="any"></div>
+      </div>
+      <div class="tool-out" id="vOut">—</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 物理常数表 ================= -->
+<section id="constants" style="padding-top:10px">
+  <h2 class="section-title">物理常数表 <span class="en">Constants Table</span></h2>
+  <p class="section-sub">考试公式表会提供以下常数；平时练习建议直接使用考试给定值，养成一致习惯。</p>
+  <div class="compare-wrap">
+    <table class="const">
+      <tr><th>常数</th><th>符号</th><th>数值（考试给定）</th><th>单位</th></tr>
+      <tr><td>重力加速度（地表）</td><td>$g$</td><td>$9.8$</td><td>$\mathrm{m/s^2}$</td></tr>
+      <tr><td>万有引力常数</td><td>$G$</td><td>$6.67\times10^{-11}$</td><td>$\mathrm{N\cdot m^2/kg^2}$</td></tr>
+      <tr><td>库仑常数</td><td>$k = 1/4\pi\varepsilon_0$</td><td>$8.99\times10^{9}$</td><td>$\mathrm{N\cdot m^2/C^2}$</td></tr>
+      <tr><td>真空介电常数</td><td>$\varepsilon_0$</td><td>$8.85\times10^{-12}$</td><td>$\mathrm{C^2/(N\cdot m^2)}$</td></tr>
+      <tr><td>真空磁导率</td><td>$\mu_0$</td><td>$4\pi\times10^{-7}$</td><td>$\mathrm{T\cdot m/A}$</td></tr>
+      <tr><td>元电荷</td><td>$e$</td><td>$1.60\times10^{-19}$</td><td>$\mathrm{C}$</td></tr>
+      <tr><td>真空光速</td><td>$c$</td><td>$3.00\times10^{8}$</td><td>$\mathrm{m/s}$</td></tr>
+      <tr><td>普朗克常数</td><td>$h$</td><td>$6.63\times10^{-34}$</td><td>$\mathrm{J\cdot s}$</td></tr>
+      <tr><td>电子质量</td><td>$m_e$</td><td>$9.11\times10^{-31}$</td><td>$\mathrm{kg}$</td></tr>
+      <tr><td>质子质量</td><td>$m_p$</td><td>$1.67\times10^{-27}$</td><td>$\mathrm{kg}$</td></tr>
+      <tr><td>阿伏伽德罗常数</td><td>$N_A$</td><td>$6.02\times10^{23}$</td><td>$\mathrm{mol^{-1}}$</td></tr>
+      <tr><td>玻尔兹曼常数</td><td>$k_B$</td><td>$1.38\times10^{-23}$</td><td>$\mathrm{J/K}$</td></tr>
+      <tr><td>通用气体常数</td><td>$R$</td><td>$8.31$</td><td>$\mathrm{J/(mol\cdot K)}$</td></tr>
+      <tr><td>电子伏特</td><td>$1\ \mathrm{eV}$</td><td>$1.60\times10^{-19}$</td><td>$\mathrm{J}$</td></tr>
+      <tr><td>常用速记</td><td>$hc$</td><td>$1240$</td><td>$\mathrm{eV\cdot nm}$</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 分数小数换算 ================= -->
+<section id="fraction" style="padding-top:10px">
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h3>🔢 小数 → 最简分数 <span class="en">Decimal → Fraction</span></h3>
+      <label>输入小数 Decimal</label>
+      <input type="number" id="fDec" value="0.375" step="any">
+      <label>最大分母（近似精度）Max denominator</label>
+      <input type="number" id="fMaxDen" value="1000" min="2" max="100000" step="1">
+      <div class="tool-out" id="fOut1">—</div>
+    </div>
+    <div class="tool-card">
+      <h3>➗ 分数 → 小数 <span class="en">Fraction → Decimal</span></h3>
+      <div class="tool-row">
+        <div><label>分子 Numerator</label><input type="number" id="fNum" value="3" step="1"></div>
+        <div><label>分母 Denominator</label><input type="number" id="fDen" value="8" step="1"></div>
+      </div>
+      <div class="tool-out" id="fOut2">—</div>
+      <p style="margin-top:12px;font-size:.82rem;color:var(--text-secondary)">常用速记：$1/8=0.125$、$3/8=0.375$、$5/8=0.625$、$7/8=0.875$、$1/3\approx0.333$、$2/3\approx0.667$、$1/6\approx0.167$、$5/6\approx0.833$、$\sqrt{2}\approx1.414$、$\sqrt{3}\approx1.732$、$\pi\approx3.14$、$\pi^2\approx9.87\approx g$（估算利器）。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · 实用工具 · 所有计算在浏览器本地完成，不上传任何数据</p>
+    <p style="margin-top:6px">公式与常数 LaTeX 源码见 <a href="formulas.html">公式库</a>。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+<script>
+/* ============================================================
+   工具页专用脚本
+   【新增换算类别】向 UNIT_DATA 添加一项即可：
+   "类别名": { base:"基准单位", units:{ "单位名": 折合基准单位的倍率, ... } }
+   ============================================================ */
+const UNIT_DATA = {
+  "长度 Length":   {units:{"m（米）":1,"km（千米）":1000,"cm（厘米）":0.01,"mm（毫米）":0.001,"mile（英里）":1609.344,"ft（英尺）":0.3048,"in（英寸）":0.0254}},
+  "质量 Mass":     {units:{"kg（千克）":1,"g（克）":0.001,"lb（磅）":0.45359237,"u（原子质量单位）":1.66054e-27}},
+  "时间 Time":     {units:{"s（秒）":1,"min（分钟）":60,"h（小时）":3600,"day（天）":86400,"year（年）":31557600}},
+  "速度 Speed":    {units:{"m/s":1,"km/h":0.2777778,"mph（英里/时）":0.44704,"ft/s":0.3048}},
+  "力 Force":      {units:{"N（牛顿）":1,"lbf（磅力）":4.448222,"dyne（达因）":1e-5}},
+  "能量 Energy":   {units:{"J（焦耳）":1,"kJ（千焦）":1000,"cal（卡）":4.184,"kWh（千瓦时）":3.6e6,"eV（电子伏）":1.602e-19}},
+  "功率 Power":    {units:{"W（瓦）":1,"kW（千瓦）":1000,"hp（马力）":745.7}},
+  "压强 Pressure": {units:{"Pa（帕）":1,"kPa（千帕）":1000,"atm（大气压）":101325,"mmHg（毫米汞柱）":133.322,"bar（巴）":100000}},
+  "电荷 Charge":   {units:{"C（库仑）":1,"mC（毫库）":1e-3,"μC（微库）":1e-6,"nC（纳库）":1e-9,"e（元电荷）":1.602e-19}},
+  "电压 Voltage":  {units:{"V（伏）":1,"mV（毫伏）":1e-3,"kV（千伏）":1000}},
+  "角度 Angle":    {units:{"rad（弧度）":1,"°（度）":0.01745329,"rev（圈）":6.2831853}}
+};
+
+(function(){
+  const catSel = document.getElementById('uCat'),
+        fromSel = document.getElementById('uFrom'),
+        toSel = document.getElementById('uTo'),
+        valIn = document.getElementById('uVal'),
+        out = document.getElementById('uOut');
+  function fillCats(){
+    catSel.innerHTML = Object.keys(UNIT_DATA).map(c => `<option>${c}</option>`).join('');
+  }
+  function fillUnits(){
+    const us = Object.keys(UNIT_DATA[catSel.value].units);
+    fromSel.innerHTML = us.map(u => `<option>${u}</option>`).join('');
+    toSel.innerHTML = us.map(u => `<option>${u}</option>`).join('');
+    toSel.selectedIndex = Math.min(1, us.length-1);
+  }
+  function fmt(x){
+    if(x === 0) return '0';
+    const ax = Math.abs(x);
+    if(ax >= 1e6 || ax < 1e-3) return x.toExponential(4);
+    return parseFloat(x.toPrecision(6)).toString();
+  }
+  function calc(){
+    const v = parseFloat(valIn.value);
+    if(isNaN(v)){ out.textContent = '请输入数值'; return; }
+    const u = UNIT_DATA[catSel.value].units;
+    const res = v * u[fromSel.value] / u[toSel.value];
+    out.innerHTML = `<strong>${fmt(v)}</strong> ${fromSel.value} = <strong>${fmt(res)}</strong> ${toSel.value}`;
+  }
+  fillCats(); fillUnits(); calc();
+  catSel.addEventListener('change', () => { fillUnits(); calc(); });
+  [fromSel, toSel].forEach(el => el.addEventListener('change', calc));
+  valIn.addEventListener('input', calc);
+  document.getElementById('uSwap').addEventListener('click', () => {
+    const a = fromSel.value; fromSel.value = toSel.value; toSel.value = a; calc();
+  });
+})();
+
+/* ===== 向量计算器 ===== */
+(function(){
+  const ids = ['vAx','vAy','vBx','vBy'];
+  const els = ids.map(i => document.getElementById(i));
+  const out = document.getElementById('vOut');
+  function fmt(x){ return parseFloat(x.toPrecision(5)).toString(); }
+  function calc(){
+    const [ax, ay, bx, by] = els.map(e => parseFloat(e.value) || 0);
+    const sx = ax + bx, sy = ay + by;
+    const magA = Math.hypot(ax, ay), magB = Math.hypot(bx, by), magS = Math.hypot(sx, sy);
+    const angS = Math.atan2(sy, sx) * 180 / Math.PI;
+    const dot = ax*bx + ay*by;
+    const cross = ax*by - ay*bx;
+    const cosT = (magA && magB) ? dot/(magA*magB) : NaN;
+    const angAB = isNaN(cosT) ? '—' : fmt(Math.acos(Math.max(-1, Math.min(1, cosT))) * 180/Math.PI) + '°';
+    out.innerHTML =
+      `A + B = <strong>(${fmt(sx)}, ${fmt(sy)})</strong>，模 |A+B| = <strong>${fmt(magS)}</strong>，方向角 = <strong>${fmt(angS)}°</strong><br>` +
+      `A·B = <strong>${fmt(dot)}</strong>（点积），A×B 的 z 分量 = <strong>${fmt(cross)}</strong>（叉积）<br>` +
+      `|A| = ${fmt(magA)}，|B| = ${fmt(magB)}，两向量夹角 = <strong>${angAB}</strong>`;
+  }
+  els.forEach(e => e.addEventListener('input', calc));
+  calc();
+})();
+
+/* ===== 分数小数换算 ===== */
+(function(){
+  const dec = document.getElementById('fDec'), maxDen = document.getElementById('fMaxDen'),
+        out1 = document.getElementById('fOut1'),
+        num = document.getElementById('fNum'), den = document.getElementById('fDen'),
+        out2 = document.getElementById('fOut2');
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+  function dec2frac(){
+    const x = parseFloat(dec.value), D = Math.max(2, parseInt(maxDen.value) || 1000);
+    if(isNaN(x)){ out1.textContent = '请输入小数'; return; }
+    const neg = x < 0, ax = Math.abs(x);
+    const whole = Math.floor(ax);
+    let bn = 0, bd = 1, berr = Infinity;
+    for(let d = 1; d <= D; d++){
+      const n = Math.round((ax - whole) * d);
+      const err = Math.abs((ax - whole) - n/d);
+      if(err < berr){ berr = err; bn = n; bd = d; if(err === 0) break; }
+    }
+    let N = whole * bd + bn, Dn = bd;
+    const g = gcd(N, Dn); N /= g; Dn /= g;
+    const exact = Math.abs(N/Dn - ax) < 1e-12;
+    out1.innerHTML = `${dec.value} = <strong>${neg ? '−' : ''}${N}/${Dn}</strong>${Dn === 1 ? '（整数）' : ''} ` +
+      (exact ? '<strong>（精确）</strong>' : `<span style="color:var(--text-secondary)">（近似，误差 ${berr.toExponential(1)}）</span>`);
+  }
+  function frac2dec(){
+    const n = parseFloat(num.value), d = parseFloat(den.value);
+    if(isNaN(n) || isNaN(d) || d === 0){ out2.textContent = '请输入有效分数（分母 ≠ 0）'; return; }
+    const g = gcd(Math.abs(Math.round(n)), Math.abs(Math.round(d)));
+    out2.innerHTML = `${n}/${d} = <strong>${parseFloat((n/d).toPrecision(10)).toString()}</strong>` +
+      (g > 1 && Number.isInteger(n) && Number.isInteger(d) ? `（可约分为 ${n/g}/${d/g}）` : '');
+  }
+  [dec, maxDen].forEach(e => e.addEventListener('input', dec2frac));
+  [num, den].forEach(e => e.addEventListener('input', frac2dec));
+  dec2frac(); frac2dec();
+})();
+</script>
+</body>
+</html>

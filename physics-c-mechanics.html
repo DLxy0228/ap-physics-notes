@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理C力学 专题 | 微积分推导全覆盖 | AP物理备考站</title>
+<meta name="description" content="AP物理C力学微积分推导：线运动、转动、引力、振荡，区分基础公式与微积分进阶式，附典型例题与分步解析。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html" class="active">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › AP 物理 C：力学 <span class="en">AP Physics C: Mechanics</span></div>
+    <h1>物理 C 力学：微积分推导精讲 <span class="en">Calculus-Based Mechanics</span></h1>
+    <p>2025 年起 C 力学升级为独立 3 小时完整考试。本页按"基础公式 vs 微积分进阶式"双线对照编排，所有必考推导附完整步骤；建议已修或正在修微积分。
+    <span class="en">Every required calculus derivation with full steps, organized as basic formulas vs. calculus-level forms side by side.</span></p>
+    <div class="hero-badges">
+      <span>MCQ 40题 / 80分钟 / 50%</span>
+      <span>FRQ 4题 / 100分钟 / 50%</span>
+      <span>微积分基础 Calculus-based</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#calc-kinematics">① 微积分运动学</a>
+  <a href="#dynamics">② 牛顿定律进阶</a>
+  <a href="#work-energy">③ 变力做功</a>
+  <a href="#momentum-cm">④ 动量与质心</a>
+  <a href="#rotation">⑤ 转动</a>
+  <a href="#gravity">⑥ 万有引力</a>
+  <a href="#oscillations">⑦ 振荡</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 第一章 微积分运动学 ================= -->
+<section id="calc-kinematics">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>① 微积分运动学 Calculus Kinematics <span class="en">Unit 1</span></h3>
+      <span class="unit-tag">$a$ 不恒定时的通用武器：求导与积分</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础公式（代数式，物理1同源）<span class="en">Basic forms</span></h4>
+      <div class="formula-box" data-tex="v = v_0 + at, \quad x = x_0 + v_0 t + \tfrac{1}{2}at^2">
+        $$v = v_0 + at \qquad x = x_0 + v_0 t + \frac{1}{2}at^2 \quad (\text{仅 } a \text{ 恒定})$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <h4>微积分进阶式（C 级核心）<span class="en">Calculus forms</span></h4>
+      <div class="formula-box" data-tex="v = \dfrac{dx}{dt}, \quad a = \dfrac{dv}{dt} = \dfrac{d^2x}{dt^2}">
+        $$v = \frac{dx}{dt} \qquad a = \frac{dv}{dt} = \frac{d^2x}{dt^2}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="\Delta x = \int v\,dt, \quad \Delta v = \int a\,dt">
+        $$\Delta x = \int v(t)\,dt \qquad \Delta v = \int a(t)\,dt$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="a\,dx = v\,dv \;\Rightarrow\; v^2 = v_0^2 + 2\int a\,dx">
+        $$a\,dx = v\,dv \;\Rightarrow\; v^2 = v_0^2 + 2\int_{x_0}^{x} a\,dx$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <details class="panel">
+        <summary>推导示范：由 $a(t)$ 积分求运动（FRQ 常考第一步）<span class="en">Derivation demo</span></summary>
+        <div class="panel-body">
+          <p>已知 $a = ct$（$c$ 为常量），初速度 $v_0$，初始位置 $x_0$：</p>
+          <ol style="margin-left:20px">
+            <li>$v - v_0 = \displaystyle\int_0^t ct'\,dt' = \frac{1}{2}ct^2 \Rightarrow v(t) = v_0 + \frac{1}{2}ct^2$</li>
+            <li>$x - x_0 = \displaystyle\int_0^t \left(v_0 + \frac{1}{2}ct'^2\right)dt' = v_0 t + \frac{1}{6}ct^3$</li>
+            <li><strong>书写要点：</strong>每一步都写"积分式 → 代入上下限 → 结果"，阅卷按步骤给分。</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 变加速</span>
+          <p><strong>Q:</strong> A particle moves with $x(t) = 4t^3 - 6t^2$ (SI units). At what time $t &gt; 0$ is the acceleration zero?</p>
+          <p class="zh">质点位置 $x(t) = 4t^3 - 6t^2$（SI 单位），$t &gt; 0$ 时何时加速度为零？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $t = 0.25\ \mathrm{s}$</li>
+          <li class="correct">(B) $t = 0.5\ \mathrm{s}$ ✓</li>
+          <li>(C) $t = 1\ \mathrm{s}$</li>
+          <li>(D) $t = 2\ \mathrm{s}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$v = \dfrac{dx}{dt} = 12t^2 - 12t$。<span class="step-en">Differentiate once for velocity.</span></li>
+            <li>$a = \dfrac{dv}{dt} = 24t - 12 = 0 \Rightarrow t = 0.5\ \mathrm{s}$。<span class="step-en">Differentiate again: 24t − 12 = 0.</span></li>
+            <li>陷阱：令 $v=0$ 会得到 $t=1$（那是速度为零的时刻），题问的是<strong>加速度</strong>。<span class="step-en">v = 0 gives t = 1 — that's when velocity vanishes, not acceleration.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二章 牛顿定律进阶 ================= -->
+<section id="dynamics">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>② 牛顿定律进阶：变力与微分方程 <span class="en">Unit 2 · Forces with Calculus</span></h3>
+      <span class="unit-tag">空气阻力是 C 级标志题型</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>场景</th><th>基础式（物理1）</th><th>微积分进阶式（物理C）</th></tr>
+          <tr><td>牛顿第二定律</td><td>$F = ma$（恒力）</td><td>$F = m\dfrac{dv}{dt}$ → 分离变量解微分方程</td></tr>
+          <tr><td>空气阻力</td><td>不考</td><td>$m\dfrac{dv}{dt} = mg - bv$（线性阻力）或 $mg - cv^2$（二次阻力）</td></tr>
+          <tr><td>终端速度</td><td>定性知道</td><td>令 $dv/dt = 0$ 解出 $v_t = mg/b$；会推导 $v(t) = v_t(1-e^{-bt/m})$</td></tr>
+          <tr><td>弹簧力</td><td>$F = -kx$ 直接代数</td><td>列 $m\ddot x = -kx$ 解出 SHM（见第⑦章）</td></tr>
+        </table>
+      </div>
+
+      <details class="panel">
+        <summary>推导示范：线性阻力下的终端速度与 v(t) <span class="en">Derivation: terminal velocity</span></summary>
+        <div class="panel-body">
+          <ol style="margin-left:20px">
+            <li>列方程：$m\dfrac{dv}{dt} = mg - bv$（取向下为正）</li>
+            <li>分离变量：$\dfrac{dv}{mg - bv} = \dfrac{dt}{m}$</li>
+            <li>两边积分（$v:0\to v$，$t:0\to t$）：$-\dfrac{1}{b}\ln\dfrac{mg-bv}{mg} = \dfrac{t}{m}$</li>
+            <li>整理：$v(t) = \dfrac{mg}{b}\left(1 - e^{-bt/m}\right)$</li>
+            <li>极限检验：$t\to\infty$ 时 $v \to mg/b = v_t$ ✓；$t=0$ 时 $v=0$ ✓（FRQ 中做极限检验可拿"合理性"分）</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 终端速度</span>
+          <p><strong>Q:</strong> An object falls with linear drag $F_{drag} = bv$. If the mass is doubled ($b$ unchanged), the terminal velocity becomes:</p>
+          <p class="zh">物体下落时受线性阻力 $F_{阻}=bv$。若质量加倍（$b$ 不变），终端速度变为原来的：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 不变</li>
+          <li class="correct">(B) 2 倍 ✓</li>
+          <li>(C) 4 倍</li>
+          <li>(D) $\sqrt{2}$ 倍</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>终端条件 $mg = bv_t \Rightarrow v_t = mg/b$，$v_t \propto m$。<span class="step-en">v_t = mg/b is proportional to m.</span></li>
+            <li>对比：若为二次阻力 $cv^2$，则 $v_t = \sqrt{mg/c} \propto \sqrt{m}$，质量加倍得 $\sqrt{2}$ 倍——两种阻力模型结论不同，是常考陷阱。<span class="step-en">For quadratic drag, v_t ∝ √m — a classic trap.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第三章 变力做功 ================= -->
+<section id="work-energy">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>③ 变力做功与势能函数 <span class="en">Unit 3 · Work–Energy with Calculus</span></h3>
+      <span class="unit-tag">$F$-$x$ 图面积 → 定积分</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>概念</th><th>基础式</th><th>微积分进阶式</th></tr>
+          <tr><td>功</td><td>$W = Fd\cos\theta$（恒力）</td><td>$W = \displaystyle\int \vec F \cdot d\vec r$（变力/曲线）</td></tr>
+          <tr><td>功率</td><td>$P = W/t$</td><td>$P = \dfrac{dW}{dt} = \vec F \cdot \vec v$</td></tr>
+          <tr><td>势能</td><td>$U_g = mgh$、$U_s = \tfrac12 kx^2$</td><td>$\Delta U = -\displaystyle\int F\,dx$，即 $F = -\dfrac{dU}{dx}$</td></tr>
+          <tr><td>平衡点</td><td>不考</td><td>$dU/dx = 0$ 求平衡位置，$d^2U/dx^2$ 判稳定性 <span class="badge badge-hot">🔥C级高频</span></td></tr>
+        </table>
+      </div>
+      <div class="formula-box" data-tex="W = \int_{x_1}^{x_2} F(x)\,dx = \Delta K, \quad F = -\dfrac{dU}{dx}">
+        $$W = \int_{x_1}^{x_2} F(x)\,dx = \Delta K \qquad F(x) = -\frac{dU}{dx}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 变力做功</span>
+          <p><strong>Q:</strong> A force $F(x) = 3x^2$ (N) pushes a 2 kg object from $x=0$ to $x=2\ \mathrm{m}$ on a frictionless surface. If it starts from rest, its final speed is:</p>
+          <p class="zh">力 $F(x)=3x^2\ \mathrm{(N)}$ 推动 2 kg 物体在光滑面上从 $x=0$ 到 $x=2\ \mathrm{m}$，由静止出发，末速率为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $\sqrt{6}\ \mathrm{m/s}$</li>
+          <li class="correct">(B) $\sqrt{8}\ \mathrm{m/s}$ ✓</li>
+          <li>(C) $4\ \mathrm{m/s}$</li>
+          <li>(D) $\sqrt{12}\ \mathrm{m/s}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$W = \displaystyle\int_0^2 3x^2\,dx = \left[x^3\right]_0^2 = 8\ \mathrm{J}$。<span class="step-en">Integrate: W = [x³]₀² = 8 J.</span></li>
+            <li>功能定理：$W = \tfrac12 mv^2 \Rightarrow 8 = \tfrac12(2)v^2 \Rightarrow v = \sqrt{8}\ \mathrm{m/s}$。<span class="step-en">Work–energy theorem gives v = √8 m/s.</span></li>
+            <li>陷阱：直接把 $x=2$ 代入 $F$ 得 $12\ \mathrm{N}$ 再乘 $2\ \mathrm{m}$ 得 $24\ \mathrm{J}$——变力不能用端点力×位移。<span class="step-en">Never use endpoint force × distance for a varying force.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第四章 动量与质心 ================= -->
+<section id="momentum-cm">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>④ 动量与质心 <span class="en">Unit 4 · Momentum &amp; Center of Mass</span></h3>
+      <span class="unit-tag">积分求质心是 C 级独有考点</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>概念</th><th>基础式</th><th>微积分进阶式</th></tr>
+          <tr><td>冲量</td><td>$J = F\Delta t$（恒力）</td><td>$J = \displaystyle\int F(t)\,dt = \Delta p$（变力，$F$-$t$ 图面积）<span class="badge badge-hot">🔥高频</span></td></tr>
+          <tr><td>质心</td><td>两质点加权平均</td><td>$x_{cm} = \dfrac{1}{M}\displaystyle\int x\,dm$（连续体）</td></tr>
+          <tr><td>牛顿第二定律</td><td>$F = ma$</td><td>$F_{net} = \dfrac{dp}{dt}$（火箭变质量问题的出发点）</td></tr>
+        </table>
+      </div>
+      <div class="formula-box" data-tex="J = \int F\,dt = \Delta p, \quad x_{cm} = \dfrac{1}{M}\int x\,dm">
+        $$J = \int F(t)\,dt = \Delta p \qquad x_{cm} = \frac{1}{M}\int x\,dm$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 积分质心</span>
+          <p><strong>Q:</strong> A rod of length $L$ has linear density $\lambda(x) = \lambda_0(1 + x/L)$. Its center of mass measured from the $x=0$ end is at:</p>
+          <p class="zh">长 $L$ 的细杆线密度 $\lambda(x) = \lambda_0(1 + x/L)$，从 $x=0$ 端量起的质心位置为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $L/2$</li>
+          <li class="correct">(B) $5L/9$ ✓</li>
+          <li>(C) $2L/3$</li>
+          <li>(D) $7L/12$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$M = \displaystyle\int_0^L \lambda_0\left(1+\frac{x}{L}\right)dx = \lambda_0\left(L + \frac{L}{2}\right) = \frac{3}{2}\lambda_0 L$。<span class="step-en">Total mass M = 3λ₀L/2.</span></li>
+            <li>$\displaystyle\int_0^L x\,dm = \lambda_0\int_0^L \left(x + \frac{x^2}{L}\right)dx = \lambda_0\left(\frac{L^2}{2} + \frac{L^2}{3}\right) = \frac{5}{6}\lambda_0 L^2$。<span class="step-en">First moment = 5λ₀L²/6.</span></li>
+            <li>$x_{cm} = \dfrac{5\lambda_0 L^2/6}{3\lambda_0 L/2} = \dfrac{5L}{9}$。结果 $> L/2$，合理：密度向 $+x$ 端增大，质心应偏右——FRQ 里做这种 sanity check 能拿解释分。<span class="step-en">x_cm = 5L/9 &gt; L/2 makes sense since density increases toward +x.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第五章 转动 ================= -->
+<section id="rotation">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑤ 转动 Rotational Dynamics <span class="en">Units 5–6</span></h3>
+      <span class="unit-tag">转动惯量积分推导 + 平行轴定理 + 角动量</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>概念</th><th>基础式（物理1）</th><th>微积分进阶式（物理C）</th></tr>
+          <tr><td>转动惯量</td><td>直接给出</td><td>$I = \displaystyle\int r^2\,dm$ 自行推导 <span class="badge badge-hot">🔥必考推导</span></td></tr>
+          <tr><td>转轴平移</td><td>不考</td><td>平行轴定理 $I = I_{cm} + Md^2$ <span class="badge badge-hot">🔥高频</span></td></tr>
+          <tr><td>力矩做功</td><td>不考</td><td>$W = \displaystyle\int \tau\,d\theta$，$P = \tau\omega$</td></tr>
+          <tr><td>角动量</td><td>$L = I\omega$</td><td>$\vec L = \vec r \times \vec p$；$\tau = \dfrac{dL}{dt}$；$\Delta L = \displaystyle\int\tau\,dt$</td></tr>
+        </table>
+      </div>
+
+      <details class="panel" open>
+        <summary>推导示范：均匀细杆绕端点的转动惯量 <span class="en">Derivation: rod about its end</span></summary>
+        <div class="panel-body">
+          <ol style="margin-left:20px">
+            <li>线密度 $\lambda = M/L$，取微元 $dm = \lambda\,dx$，距转轴 $x$。</li>
+            <li>$I = \displaystyle\int x^2\,dm = \int_0^L x^2\,\frac{M}{L}\,dx$</li>
+            <li>$= \dfrac{M}{L}\cdot\dfrac{L^3}{3} = \boxed{\dfrac{1}{3}ML^2}$</li>
+            <li>对照：绕中点 $I_{cm} = \tfrac{1}{12}ML^2$；用平行轴定理验证：$I_{端} = \tfrac{1}{12}ML^2 + M\left(\tfrac{L}{2}\right)^2 = \tfrac{1}{3}ML^2$ ✓</li>
+          </ol>
+          <p style="color:var(--text-secondary);font-size:.85rem">同类必考推导：圆环 $MR^2$（所有质元同距）、圆盘 $\tfrac12 MR^2$（先积圆环再积半径）。</p>
+        </div>
+      </details>
+
+      <div class="formula-box" data-tex="I = \int r^2\,dm, \quad I = I_{cm} + Md^2, \quad \sum\tau = I\alpha, \quad L = I\omega">
+        $$I = \int r^2\,dm \qquad I = I_{cm} + Md^2 \qquad \sum\tau = I\alpha \qquad L = I\omega$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 有质量滑轮（C级经典）</span>
+          <p><strong>Q:</strong> A block of mass $m$ hangs from a string wrapped around a pulley of mass $M$ and radius $R$ ($I = \tfrac12 MR^2$). Released from rest, the block's acceleration is:</p>
+          <p class="zh">质量 $m$ 的物块挂在绕于滑轮上的轻绳下端，滑轮质量 $M$、半径 $R$（$I=\tfrac12MR^2$）。由静止释放，物块加速度为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $g$</li>
+          <li class="correct">(B) $\dfrac{mg}{m + M/2}$ ✓</li>
+          <li>(C) $\dfrac{mg}{m + M}$</li>
+          <li>(D) $\dfrac{mg}{2m + M}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>物块：$mg - T = ma$。<span class="step-en">Block: mg − T = ma.</span></li>
+            <li>滑轮：$\tau = TR = I\alpha = \tfrac12MR^2\cdot\dfrac{a}{R} \Rightarrow T = \tfrac12 Ma$。<span class="step-en">Pulley: TR = Iα with α = a/R → T = Ma/2.</span></li>
+            <li>代入：$mg = ma + \tfrac12 Ma \Rightarrow a = \dfrac{mg}{m + M/2}$。<span class="step-en">Solve: a = mg/(m + M/2).</span></li>
+            <li>检验：$M\to 0$ 时 $a\to g$（无质量滑轮自由下落）✓；$M$ 越大 $a$ 越小 ✓。<span class="step-en">Limit checks: M→0 gives a→g ✓.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第六章 万有引力 ================= -->
+<section id="gravity">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑥ 万有引力与轨道 Gravitation &amp; Orbits</h3>
+      <span class="unit-tag">引力势能的积分推导是 FRQ 常客</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>概念</th><th>基础式</th><th>微积分进阶式</th></tr>
+          <tr><td>引力</td><td>$F = G\dfrac{m_1 m_2}{r^2}$</td><td>同左（平方反比）</td></tr>
+          <tr><td>引力势能</td><td>$U = -\dfrac{GMm}{r}$ 直接用</td><td>由 $U = -\displaystyle\int_{\infty}^{r} F\,dr$ 推导 <span class="badge badge-hot">🔥必考推导</span></td></tr>
+          <tr><td>圆轨道</td><td>$\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$</td><td>同左 + 机械能 $E = -\dfrac{GMm}{2r}$（圆轨道 $K = -E$、$U = 2E$）</td></tr>
+          <tr><td>逃逸速度</td><td>直接给 $v_e = \sqrt{2GM/R}$</td><td>用能量守恒推导 <span class="badge badge-hot">🔥高频</span></td></tr>
+        </table>
+      </div>
+
+      <details class="panel">
+        <summary>推导示范：引力势能 + 逃逸速度 <span class="en">Derivations</span></summary>
+        <div class="panel-body">
+          <p><strong>① 引力势能</strong>（取无穷远为零势点）：</p>
+          <p>$U(r) - U(\infty) = -\displaystyle\int_{\infty}^{r}\left(-\frac{GMm}{r'^2}\right)dr' = -GMm\left[\frac{1}{r'}\right]_{r}^{\infty}$，得 $U(r) = -\dfrac{GMm}{r}$。负号源于引力与位移同向时引力做正功、势能降低。</p>
+          <p><strong>② 逃逸速度</strong>：地表出发恰好到无穷远且末速为零，$E_i = E_f = 0$：</p>
+          <p>$\dfrac{1}{2}mv_e^2 - \dfrac{GMm}{R} = 0 \Rightarrow v_e = \sqrt{\dfrac{2GM}{R}}$。</p>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 轨道能量</span>
+          <p><strong>Q:</strong> A satellite in circular orbit of radius $r$ has kinetic energy $K$. Its total mechanical energy is:</p>
+          <p class="zh">半径 $r$ 圆轨道上的卫星动能为 $K$，其总机械能为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $K$</li>
+          <li>(B) $-2K$</li>
+          <li class="correct">(C) $-K$ ✓</li>
+          <li>(D) $2K$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>圆轨道：$\dfrac{GMm}{r^2} = \dfrac{mv^2}{r} \Rightarrow K = \tfrac12 mv^2 = \dfrac{GMm}{2r}$。<span class="step-en">K = GMm/2r.</span></li>
+            <li>$U = -\dfrac{GMm}{r} = -2K$，故 $E = K + U = -K$。<span class="step-en">U = −2K, so E = −K.</span></li>
+            <li>推论：轨道半径变大（$r\uparrow$）→ $E$ 增大（不那么负）、$K$ 减小——"高轨道慢但能量高"。<span class="step-en">Higher orbit: less kinetic but more total energy.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第七章 振荡 ================= -->
+<section id="oscillations">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑦ 振荡 Oscillations <span class="en">Unit 7</span></h3>
+      <span class="unit-tag">SHM 的微分方程推导是 C 级灵魂</span>
+    </div>
+    <div class="chapter-body">
+      <h4>基础 vs 进阶对照</h4>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>概念</th><th>基础式（物理1）</th><th>微积分进阶式（物理C）</th></tr>
+          <tr><td>判据</td><td>$F = -kx$</td><td>$\ddot x = -\omega^2 x$ 形式即 SHM，$\omega^2$ 为 $x$ 系数 <span class="badge badge-hot">🔥必考</span></td></tr>
+          <tr><td>解</td><td>只考周期公式</td><td>$x(t) = A\cos(\omega t + \phi)$，由微分方程解出</td></tr>
+          <tr><td>角频率</td><td>$T = 2\pi\sqrt{m/k}$ 背公式</td><td>列 $m\ddot x = -kx$ 读 $\omega = \sqrt{k/m}$，会推广到物理摆 $\omega = \sqrt{mgd/I}$</td></tr>
+        </table>
+      </div>
+
+      <details class="panel">
+        <summary>推导示范：由牛顿第二定律解出 SHM <span class="en">Derivation: solving the SHM equation</span></summary>
+        <div class="panel-body">
+          <ol style="margin-left:20px">
+            <li>弹簧振子：$m\ddot x = -kx \Rightarrow \ddot x = -\dfrac{k}{m}x$</li>
+            <li>识别形式 $\ddot x = -\omega^2 x \Rightarrow \omega = \sqrt{k/m}$</li>
+            <li>通解 $x(t) = A\cos(\omega t + \phi)$，求导验证：$\dot x = -\omega A\sin(\omega t+\phi)$，$\ddot x = -\omega^2 A\cos(\omega t+\phi) = -\omega^2 x$ ✓</li>
+            <li>由初始条件定 $A$、$\phi$；能量 $E = \tfrac12 kA^2 = \tfrac12 mv_{max}^2$</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 识别角频率</span>
+          <p><strong>Q:</strong> An object's motion obeys $\ddot x = -16x$ (SI). Its period of oscillation is:</p>
+          <p class="zh">物体运动满足 $\ddot x = -16x$（SI 单位），其振动周期为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $\pi/4\ \mathrm{s}$</li>
+          <li class="correct">(B) $\pi/2\ \mathrm{s}$ ✓</li>
+          <li>(C) $2\pi\ \mathrm{s}$</li>
+          <li>(D) $8\pi\ \mathrm{s}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>对比 $\ddot x = -\omega^2 x \Rightarrow \omega^2 = 16 \Rightarrow \omega = 4\ \mathrm{rad/s}$。<span class="step-en">Read off ω² = 16 → ω = 4.</span></li>
+            <li>$T = \dfrac{2\pi}{\omega} = \dfrac{2\pi}{4} = \dfrac{\pi}{2}\ \mathrm{s}$。<span class="step-en">T = 2π/ω = π/2 s.</span></li>
+            <li>陷阱：$\omega$ 是角频率（rad/s），不是频率 $f$；若误把 $\omega=4$ 当 $f$，会错得 $T=0.25$ s。<span class="step-en">ω is angular frequency, not f.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · AP 物理 C：力学专题 · 推导步骤对标 FRQ 阅卷给分点</p>
+    <p style="margin-top:6px">电磁部分见 <a href="physics-c-em.html">物理 C 电磁</a>；全部公式汇总见 <a href="formulas.html">公式库</a>。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

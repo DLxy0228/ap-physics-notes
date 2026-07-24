@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理1 专题 | 核心考点+典型MCQ | AP物理备考站</title>
+<meta name="description" content="AP物理1六大章节核心考点：运动学、牛顿定律、能量动量、转动、简谐振动、流体，每章配典型MCQ真题例题与分步解析。">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html" class="active">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › AP 物理 1 专题 <span class="en">AP Physics 1</span></div>
+    <h1>AP 物理 1 核心考点精讲 <span class="en">Core Topics &amp; Practice</span></h1>
+    <p>对标 2024–25 新版考纲（8 个单元，流体自物理 2 移入本科目）。每章含核心考点、典型 MCQ 真题式例题与完整分步解析。🔥=每年必考高频点，⚠️=高频易错点，🆕=新考纲新增内容。
+    <span class="en">Aligned with the 2024–25 CED (8 units). Each chapter includes core concepts, typical MCQs and step-by-step solutions.</span></p>
+    <div class="hero-badges">
+      <span>MCQ 40题 / 80分钟 / 50%</span>
+      <span>FRQ 4题 / 100分钟 / 50%</span>
+      <span>代数+三角 · 无微积分 Algebra-based</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#overview">考纲概览</a>
+  <a href="#kinematics">① 运动学</a>
+  <a href="#dynamics">② 牛顿定律</a>
+  <a href="#energy">③ 能量</a>
+  <a href="#momentum">④ 动量</a>
+  <a href="#rotation">⑤ 转动</a>
+  <a href="#shm">⑥ 简谐振动</a>
+  <a href="#fluids">⑦ 流体</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 考纲概览 ================= -->
+<section id="overview">
+  <h2 class="section-title">考纲概览 <span class="en">Course Overview</span></h2>
+  <p class="section-sub">新版 8 单元权重分布（MCQ 占比），复习时间应按权重分配。<span class="en">Unit weighting on the multiple-choice section.</span></p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>单元 Unit</th><th>内容 Content</th><th>MCQ 权重</th></tr>
+      <tr><td>Unit 1 运动学 Kinematics</td><td>一维/二维运动、抛体</td><td>10–15%</td></tr>
+      <tr><td>Unit 2 力与平动动量 Force &amp; Translational Dynamics</td><td>牛顿定律、摩擦力、圆周运动</td><td>18–23%</td></tr>
+      <tr><td>Unit 3 功、能与功率 Work, Energy &amp; Power</td><td>功能关系、机械能守恒</td><td>18–23%</td></tr>
+      <tr><td>Unit 4 线动量 Linear Momentum</td><td>冲量、动量守恒、碰撞</td><td>10–15%</td></tr>
+      <tr><td>Unit 5 力矩与转动 Torque &amp; Rotational Dynamics</td><td>力矩、转动牛顿第二定律</td><td>10–15%</td></tr>
+      <tr><td>Unit 6 转动的能量与动量 Energy &amp; Momentum of Rotating Systems</td><td>转动动能、角动量</td><td>5–8%</td></tr>
+      <tr><td>Unit 7 简谐振动 Oscillations</td><td>弹簧振子、单摆</td><td>5–8%</td></tr>
+      <tr><td>Unit 8 流体 Fluids 🆕</td><td>压强、浮力、伯努利方程（自物理2移入）</td><td>10–15%</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 第一章 运动学 ================= -->
+<section id="kinematics">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>① 运动学 Kinematics <span class="en">Unit 1 · 权重 10–15%</span></h3>
+      <span class="unit-tag">对应单元：Unit 1 · 建议复习 2 周</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>位移/速度/加速度的定义与图像互译：$v\text{-}t$ 图斜率 $=a$，面积 $=\Delta x$ <span class="badge badge-hot">🔥必考</span><span class="en"> — slope of v-t graph = acceleration, area = displacement</span></li>
+        <li>匀加速三大公式（仅适用于 $a$ 恒定）<span class="en"> — valid only for constant acceleration</span></li>
+        <li>自由落体：$a=-g=-9.8\ \mathrm{m/s^2}$，上抛顶点 $v=0$ 但 $a$ 仍为 $-g$ <span class="badge badge-err">⚠️易错</span></li>
+        <li>抛体运动：水平匀速 + 竖直匀加速，两方向独立分析 <span class="badge badge-hot">🔥必考</span><span class="en"> — horizontal &amp; vertical motions are independent</span></li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="v = v_0 + at">
+        $$v = v_0 + at$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="x = x_0 + v_0 t + \dfrac{1}{2}at^2">
+        $$x = x_0 + v_0 t + \frac{1}{2}at^2$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="v^2 = v_0^2 + 2a(x-x_0)">
+        $$v^2 = v_0^2 + 2a(x-x_0)$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <!-- ===== 新增题目：复制此 .mcq 整块，改题干/选项/解析即可 ===== -->
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 真题风格</span>
+          <p><strong>Q:</strong> A ball is thrown straight upward with initial speed $v_0 = 20\ \mathrm{m/s}$. How high does it rise? (Take $g = 10\ \mathrm{m/s^2}$, ignore air resistance.)</p>
+          <p class="zh">一小球以 $v_0=20\ \mathrm{m/s}$ 竖直上抛，上升的最大高度为多少？（取 $g=10\ \mathrm{m/s^2}$，不计空气阻力）</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $10\ \mathrm{m}$</li>
+          <li class="correct">(B) $20\ \mathrm{m}$ ✓</li>
+          <li>(C) $40\ \mathrm{m}$</li>
+          <li>(D) $200\ \mathrm{m}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>最高点速度 $v=0$，已知 $v_0=20$、$a=-g=-10$，缺时间 $t$ → 选用不含 $t$ 的公式 $v^2=v_0^2+2a\Delta x$。
+              <span class="step-en">At max height v=0. Time is unknown, so use v² = v₀² + 2aΔx.</span></li>
+            <li>代入：$0 = 20^2 + 2(-10)\Delta x \Rightarrow \Delta x = \dfrac{400}{20} = 20\ \mathrm{m}$。
+              <span class="step-en">0 = 400 − 20Δx, so Δx = 20 m.</span></li>
+            <li>常见错误：忘记顶点 $v=0$ 而代入 $v=20$ 算出 0；或误用 $g$ 为正号得负数高度后取错绝对值。
+              <span class="step-en">Common error: forgetting v=0 at the top, or sign mistakes with g.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 图像分析</span>
+          <p><strong>Q:</strong> A projectile is launched horizontally from a cliff. Which quantity changes during the flight?</p>
+          <p class="zh">一物体从悬崖水平抛出，飞行过程中下列哪个物理量会改变？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 水平速度 Horizontal velocity</li>
+          <li>(B) 加速度 Acceleration</li>
+          <li class="correct">(C) 竖直速度 Vertical velocity ✓</li>
+          <li>(D) 水平加速度 Horizontal acceleration</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>抛体运动水平方向无加速度（不计阻力），$v_x$ 恒定；竖直方向 $a_y=-g$，$v_y$ 持续变化。
+              <span class="step-en">No horizontal acceleration, so vₓ is constant; vertically a = −g, so v_y keeps changing.</span></li>
+            <li>加速度恒为 $g$ 向下不变 → (B)(D) 错；(A) 不变 → 错。
+              <span class="step-en">Acceleration is constant g downward; only vertical velocity changes.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二章 牛顿定律 ================= -->
+<section id="dynamics">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>② 力与平动动力学 Force &amp; Translational Dynamics <span class="en">Unit 2 · 权重 18–23%（最重单元）</span></h3>
+      <span class="unit-tag">对应单元：Unit 2 · 含圆周运动</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>受力分析图（FBD）：只画研究对象受到的力，重力/支持力/摩擦力/张力/外力 <span class="badge badge-hot">🔥必考</span><span class="en"> — free-body diagrams</span></li>
+        <li>牛顿第二定律 $\sum F = ma$：沿运动方向列方程；斜面问题分解重力 $mg\sin\theta$ / $mg\cos\theta$</li>
+        <li>摩擦力：静摩擦 $f_s \le \mu_s N$，滑动摩擦 $f_k = \mu_k N$；摩擦方向与相对运动（趋势）相反 <span class="badge badge-err">⚠️易错</span></li>
+        <li>圆周运动：向心加速度 $a_c = v^2/r$，向心力由真实力的合力提供，不是"新力" <span class="badge badge-hot">🔥必考</span><span class="en"> — centripetal force is the NET force toward the center, not an extra force</span></li>
+        <li>牛顿第三定律：作用力—反作用力作用在<strong>不同物体</strong>上，不能在同一 FBD 中抵消</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="\sum \vec{F} = m\vec{a}">
+        $$\sum \vec{F} = m\vec{a}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="f_k = \mu_k N, \quad f_s \le \mu_s N">
+        $$f_k = \mu_k N, \qquad f_s \le \mu_s N$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="a_c = \dfrac{v^2}{r}">
+        $$a_c = \frac{v^2}{r}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 斜面+摩擦（高频组合）</span>
+          <p><strong>Q:</strong> A block of mass $m$ slides down a frictionless incline of angle $\theta$. What is its acceleration?</p>
+          <p class="zh">质量 $m$ 的物块沿倾角 $\theta$ 的光滑斜面下滑，加速度为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $g$</li>
+          <li>(B) $g\cos\theta$</li>
+          <li class="correct">(C) $g\sin\theta$ ✓</li>
+          <li>(D) $g\tan\theta$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>沿斜面方向分解重力：分力 $mg\sin\theta$；垂直方向 $N = mg\cos\theta$ 平衡。
+              <span class="step-en">Component of gravity along the incline is mg·sinθ.</span></li>
+            <li>沿斜面列牛顿第二定律：$mg\sin\theta = ma \Rightarrow a = g\sin\theta$。
+              <span class="step-en">ΣF along incline: mg·sinθ = ma, so a = g·sinθ.</span></li>
+            <li>记忆锚点：$\theta=0$ 时 $a=0$ ✓；$\theta=90°$ 时 $a=g$ ✓ → 只能是 $\sin$。
+              <span class="step-en">Check limits: θ=0 → a=0; θ=90° → a=g. Must be sinθ.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 连接体（真题高频）</span>
+          <p><strong>Q:</strong> Two blocks ($m_1 = 2\ \mathrm{kg}$, $m_2 = 3\ \mathrm{kg}$) on a frictionless surface are connected by a string. A force $F = 10\ \mathrm{N}$ pulls $m_2$ horizontally. What is the tension in the string?</p>
+          <p class="zh">光滑水平面上两物块（$m_1=2\ \mathrm{kg}$、$m_2=3\ \mathrm{kg}$）用轻绳相连，用 $F=10\ \mathrm{N}$ 水平拉 $m_2$，绳中张力为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li class="correct">(A) $4\ \mathrm{N}$ ✓</li>
+          <li>(B) $6\ \mathrm{N}$</li>
+          <li>(C) $10\ \mathrm{N}$</li>
+          <li>(D) $2\ \mathrm{N}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: A</strong></div>
+        <div class="solution">
+          <ol>
+            <li>整体法求加速度：$a = \dfrac{F}{m_1+m_2} = \dfrac{10}{5} = 2\ \mathrm{m/s^2}$。
+              <span class="step-en">Treat as one system: a = F/(m₁+m₂) = 2 m/s².</span></li>
+            <li>隔离 $m_1$：它只受张力 $T$，故 $T = m_1 a = 2\times 2 = 4\ \mathrm{N}$。
+              <span class="step-en">Isolate m₁: only tension acts, T = m₁a = 4 N.</span></li>
+            <li>验证：对 $m_2$，$F - T = m_2 a \Rightarrow 10 - 4 = 6 = 3\times 2$ ✓。
+              <span class="step-en">Check with m₂: F − T = 6 = m₂a ✓.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <details class="panel">
+        <summary>易混对比：静摩擦 vs 滑动摩擦 <span class="en">Static vs Kinetic Friction</span></summary>
+        <div class="panel-body">
+          <div class="compare-wrap">
+            <table class="compare">
+              <tr><th>维度</th><th>静摩擦 $f_s$</th><th>滑动摩擦 $f_k$</th></tr>
+              <tr><td>条件</td><td>接触面无相对滑动</td><td>接触面有相对滑动</td></tr>
+              <tr><td>大小</td><td>$\le \mu_s N$，随外力自适应调节</td><td>$=\mu_k N$，定值</td></tr>
+              <tr><td>大小关系</td><td colspan="2">同一接触面 $\mu_s > \mu_k$，故"启动比维持难"</td></tr>
+              <tr><td>考试陷阱</td><td>问"刚好滑动"时用 $f_s = \mu_s N$</td><td>物体滑动后无论速度多快都是 $\mu_k N$</td></tr>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第三章 能量 ================= -->
+<section id="energy">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>③ 功、能量与功率 Work, Energy &amp; Power <span class="en">Unit 3 · 权重 18–23%</span></h3>
+      <span class="unit-tag">对应单元：Unit 3 · 与动量章高度联动</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>功的定义 $W = Fd\cos\theta$：力与位移夹角决定正负功 <span class="badge badge-err">⚠️易错</span><span class="en"> — sign of work depends on the angle</span></li>
+        <li>功能定理 $W_{net} = \Delta K$：合力做的功 = 动能变化 <span class="badge badge-hot">🔥必考</span></li>
+        <li>机械能守恒条件：只有保守力（重力、弹簧力）做功；有摩擦时 $W_{nc} = \Delta E_{mech}$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>功率 $P = W/t = Fv$（恒力且同向）</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="W = Fd\cos\theta, \quad K = \tfrac{1}{2}mv^2, \quad U_g = mgh, \quad U_s = \tfrac{1}{2}kx^2">
+        $$W = Fd\cos\theta \qquad K = \frac{1}{2}mv^2 \qquad U_g = mgh \qquad U_s = \frac{1}{2}kx^2$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="K_i + U_i + W_{nc} = K_f + U_f">
+        $$K_i + U_i + W_{nc} = K_f + U_f$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 机械能守恒</span>
+          <p><strong>Q:</strong> A block slides from rest down a frictionless ramp of height $h = 5\ \mathrm{m}$. What is its speed at the bottom? ($g = 10\ \mathrm{m/s^2}$)</p>
+          <p class="zh">物块从高 $h=5\ \mathrm{m}$ 的光滑斜面顶端由静止滑下，到达底端时速率是多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $5\ \mathrm{m/s}$</li>
+          <li class="correct">(B) $10\ \mathrm{m/s}$ ✓</li>
+          <li>(C) $14\ \mathrm{m/s}$</li>
+          <li>(D) $50\ \mathrm{m/s}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>光滑 → 无摩擦做功，机械能守恒：$mgh = \tfrac{1}{2}mv^2$。
+              <span class="step-en">Frictionless → energy conserved: mgh = ½mv².</span></li>
+            <li>消去 $m$：$v = \sqrt{2gh} = \sqrt{2\times 10\times 5} = \sqrt{100} = 10\ \mathrm{m/s}$。
+              <span class="step-en">v = √(2gh) = √100 = 10 m/s.</span></li>
+            <li>注意：结果与斜面倾角无关——只要高度相同，末速率相同（能量标量性的体现）。
+              <span class="step-en">Speed depends only on height, not on the ramp angle.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 功率概念</span>
+          <p><strong>Q:</strong> A crane lifts a $100\ \mathrm{kg}$ load at constant velocity $2\ \mathrm{m/s}$. What power does the crane deliver? ($g=10\ \mathrm{m/s^2}$)</p>
+          <p class="zh">起重机以 $2\ \mathrm{m/s}$ 匀速提升 $100\ \mathrm{kg}$ 货物，输出功率为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $200\ \mathrm{W}$</li>
+          <li>(B) $500\ \mathrm{W}$</li>
+          <li class="correct">(C) $2000\ \mathrm{W}$ ✓</li>
+          <li>(D) $5000\ \mathrm{W}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>匀速 → 拉力 $F = mg = 1000\ \mathrm{N}$。<span class="step-en">Constant velocity → F = mg = 1000 N.</span></li>
+            <li>$P = Fv = 1000 \times 2 = 2000\ \mathrm{W}$。<span class="step-en">P = Fv = 2000 W.</span></li>
+            <li>易错点：匀速时合力为零，但起重机仍输出功率——平衡的是重力，不是"不做功"。
+              <span class="step-en">Net force is zero but the crane still delivers power against gravity.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第四章 动量 ================= -->
+<section id="momentum">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>④ 线动量 Linear Momentum <span class="en">Unit 4 · 权重 10–15%</span></h3>
+      <span class="unit-tag">对应单元：Unit 4 · 碰撞分类是必考点</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>动量 $\vec{p} = m\vec{v}$ 是矢量；冲量—动量定理 $J = F\Delta t = \Delta p$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>动量守恒条件：系统所受合外力为零（碰撞瞬间内力 ≫ 外力时近似成立）<span class="en"> — conserved when net external force ≈ 0</span></li>
+        <li>碰撞分类：弹性（动能守恒）/ 非弹性（动能损失）/ 完全非弹性（粘在一起，损失最大）<span class="badge badge-hot">🔥必考</span></li>
+        <li>爆炸/反冲：总动量仍守恒，动能增加（化学能→动能）<span class="badge badge-err">⚠️易错</span></li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="\vec{p} = m\vec{v}, \quad J = F\,\Delta t = \Delta p, \quad \sum \vec{p}_i = \sum \vec{p}_f">
+        $$\vec{p} = m\vec{v} \qquad J = F\,\Delta t = \Delta p \qquad \sum \vec{p}_{\text{初}} = \sum \vec{p}_{\text{末}}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 完全非弹性碰撞</span>
+          <p><strong>Q:</strong> A $2\ \mathrm{kg}$ cart moving at $6\ \mathrm{m/s}$ collides with and sticks to a stationary $4\ \mathrm{kg}$ cart. What is their common final velocity?</p>
+          <p class="zh">质量 $2\ \mathrm{kg}$、速度 $6\ \mathrm{m/s}$ 的小车撞上静止的 $4\ \mathrm{kg}$ 小车并粘在一起，共同速度为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $3\ \mathrm{m/s}$</li>
+          <li class="correct">(B) $2\ \mathrm{m/s}$ ✓</li>
+          <li>(C) $1.5\ \mathrm{m/s}$</li>
+          <li>(D) $6\ \mathrm{m/s}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>碰撞瞬间动量守恒：$m_1 v_1 = (m_1+m_2)v_f$。<span class="step-en">Momentum conserved: m₁v₁ = (m₁+m₂)v_f.</span></li>
+            <li>$v_f = \dfrac{2\times 6}{2+4} = \dfrac{12}{6} = 2\ \mathrm{m/s}$。<span class="step-en">v_f = 12/6 = 2 m/s.</span></li>
+            <li>追问思路：若题目再问动能损失，$K_i = \tfrac12(2)(36)=36\ \mathrm{J}$，$K_f = \tfrac12(6)(4)=12\ \mathrm{J}$，损失 $24\ \mathrm{J}$——完全非弹性碰撞动能必然减少。
+              <span class="step-en">Kinetic energy drops from 36 J to 12 J — inelastic collisions always lose KE.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <details class="panel">
+        <summary>易混对比：三类碰撞速查表 <span class="en">Collision Types</span></summary>
+        <div class="panel-body">
+          <div class="compare-wrap">
+            <table class="compare">
+              <tr><th>类型</th><th>动量</th><th>动能</th><th>判据</th><th>例子</th></tr>
+              <tr><td>弹性 Elastic</td><td>守恒</td><td>守恒</td><td>碰后分离，无变形发热</td><td>理想台球碰撞</td></tr>
+              <tr><td>非弹性 Inelastic</td><td>守恒</td><td>减少</td><td>有变形/发热/发声</td><td>网球拍击球</td></tr>
+              <tr><td>完全非弹性 Perfectly inelastic</td><td>守恒</td><td>损失最大</td><td>碰后粘在一起共同运动</td><td>子弹打入木块</td></tr>
+            </table>
+          </div>
+          <p style="margin-top:8px;font-size:.85rem;color:var(--text-secondary)">关键提醒：任何碰撞中动量都守恒（合外力≈0时）；动能是否守恒才是分类依据。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第五章 转动 ================= -->
+<section id="rotation">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑤ 转动 Rotation <span class="en">Units 5–6 · 合计权重 15–23%</span></h3>
+      <span class="unit-tag">力矩与转动动力学 + 转动能量与角动量</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>角量与线量对应：$\theta\!\leftrightarrow\!x$，$\omega\!\leftrightarrow\!v$，$\alpha\!\leftrightarrow\!a$；$v = r\omega$，$a_t = r\alpha$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>力矩 $\tau = rF\sin\theta$：力臂越大、越垂直，力矩越大 <span class="badge badge-err">⚠️易错：$\theta$ 是 $\vec r$ 与 $\vec F$ 的夹角</span></li>
+        <li>转动牛顿第二定律 $\sum\tau = I\alpha$；常见转动惯量题目直接给出（细杆 $\tfrac{1}{12}ML^2$、圆盘 $\tfrac{1}{2}MR^2$、球壳 $\tfrac{2}{3}MR^2$、实心球 $\tfrac{2}{5}MR^2$）<span class="badge badge-hot">🔥必考</span></li>
+        <li>转动动能 $K_{rot} = \tfrac12 I\omega^2$；纯滚动 $K_{总} = \tfrac12 mv^2 + \tfrac12 I\omega^2$</li>
+        <li>角动量 $L = I\omega$，合外力矩为零时角动量守恒（滑冰收臂加速）<span class="badge badge-hot">🔥必考</span></li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="\tau = rF\sin\theta, \quad \sum\tau = I\alpha, \quad K_{rot} = \tfrac{1}{2}I\omega^2, \quad L = I\omega">
+        $$\tau = rF\sin\theta \qquad \sum\tau = I\alpha \qquad K_{\text{rot}} = \frac{1}{2}I\omega^2 \qquad L = I\omega$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 滚下斜面快慢（经典真题）</span>
+          <p><strong>Q:</strong> A solid sphere ($I = \tfrac25 MR^2$) and a hoop ($I = MR^2$) of the same mass and radius roll without slipping down the same incline. Which reaches the bottom first?</p>
+          <p class="zh">同质量同半径的实心球（$I=\tfrac25MR^2$）与圆环（$I=MR^2$）从同一斜面无滑动滚下，谁先到达底端？</p>
+        </div>
+        <ul class="mcq-options">
+          <li class="correct">(A) 实心球 Solid sphere ✓</li>
+          <li>(B) 圆环 Hoop</li>
+          <li>(C) 同时到达</li>
+          <li>(D) 取决于质量</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: A</strong></div>
+        <div class="solution">
+          <ol>
+            <li>能量守恒：$Mgh = \tfrac12 Mv^2 + \tfrac12 I\omega^2$，纯滚动 $\omega = v/R$。
+              <span class="step-en">Mgh = ½Mv² + ½Iω², with ω = v/R.</span></li>
+            <li>设 $I = cMR^2$，则 $v = \sqrt{\dfrac{2gh}{1+c}}$：$c$ 越小，$v$ 越大。
+              <span class="step-en">v = √(2gh/(1+c)): smaller c → faster.</span></li>
+            <li>实心球 $c = 2/5 = 0.4$ ＜ 圆环 $c = 1$，故实心球更快。结论与 $M$、$R$ 无关——滚动惯量占比越大，重力势能分给转动的越多、平动越慢。
+              <span class="step-en">Sphere c=0.4 &lt; hoop c=1, so the sphere wins. Mass and radius cancel out.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <details class="panel" open>
+        <summary>⭐ 重点对比：物理 1 转动 vs 物理 C 转动 <span class="en">Physics 1 vs Physics C Rotation</span></summary>
+        <div class="panel-body">
+          <div class="compare-wrap">
+            <table class="compare">
+              <tr><th>维度</th><th>AP 物理 1</th><th>AP 物理 C 力学</th></tr>
+              <tr><td>转动惯量 $I$</td><td>公式直接给出，直接套用</td><td>需用积分推导 $I = \int r^2\,dm$</td></tr>
+              <tr><td>数学工具</td><td>代数 + 三角</td><td>微积分：$\tau = I\,d\omega/dt$、变力矩积分求功</td></tr>
+              <tr><td>角加速度</td><td>只考 $\alpha$ 恒定情形</td><td>可考 $\alpha(t)$ 变化，需积分 $\omega = \int\alpha\,dt$</td></tr>
+              <tr><td>平行轴定理</td><td>不考</td><td>必考：$I = I_{cm} + Md^2$</td></tr>
+              <tr><td>角动量</td><td>$L = I\omega$ 定性 + 简单计算</td><td>$L = r \times p$ 矢量叉乘、冲量矩 $\Delta L = \int\tau\,dt$</td></tr>
+              <tr><td>典型题型</td><td>滚动快慢比较、跷跷板平衡、收臂加速</td><td>推导某几何体 $I$、含滑轮有质量系统的加速度</td></tr>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第六章 简谐振动 ================= -->
+<section id="shm">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑥ 简谐振动 Oscillations (SHM) <span class="en">Unit 7 · 权重 5–8%</span></h3>
+      <span class="unit-tag">对应单元：Unit 7 · 单元小但每年必出</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>判定条件：回复力与位移成正比且方向相反 $F = -kx$ <span class="badge badge-hot">🔥必考</span></li>
+        <li>弹簧振子周期 $T = 2\pi\sqrt{m/k}$：与振幅无关 <span class="badge badge-err">⚠️易错</span><span class="en"> — period is independent of amplitude</span></li>
+        <li>单摆周期 $T = 2\pi\sqrt{L/g}$：与质量、振幅（小角度）无关，只由摆长和 $g$ 决定 <span class="badge badge-hot">🔥必考</span></li>
+        <li>能量转化：$E = \tfrac12 kA^2$ 恒定，动能与弹性势能此消彼长；平衡位置速度最大、加速度为零</li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="T_s = 2\pi\sqrt{\dfrac{m}{k}}, \quad T_p = 2\pi\sqrt{\dfrac{L}{g}}, \quad f = \dfrac{1}{T}">
+        $$T_{\text{弹簧}} = 2\pi\sqrt{\frac{m}{k}} \qquad T_{\text{单摆}} = 2\pi\sqrt{\frac{L}{g}} \qquad f = \frac{1}{T}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 单摆周期</span>
+          <p><strong>Q:</strong> A pendulum has period $T$ on Earth. If its length is quadrupled ($L \to 4L$), what is the new period?</p>
+          <p class="zh">地球上某单摆周期为 $T$，若摆长变为原来的 4 倍，新周期为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $T/2$</li>
+          <li class="correct">(B) $2T$ ✓</li>
+          <li>(C) $4T$</li>
+          <li>(D) $16T$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$T = 2\pi\sqrt{L/g}$，$T \propto \sqrt{L}$。<span class="step-en">T is proportional to √L.</span></li>
+            <li>$L \to 4L \Rightarrow T' = \sqrt{4}\,T = 2T$。<span class="step-en">√4 = 2, so T′ = 2T.</span></li>
+            <li>比例法是 MCQ 提速关键：凡是 $T \propto \sqrt{L}$ 类题，直接开根号即可，不必重算 $2\pi$。
+              <span class="step-en">Ratio method: take the square root of the length ratio directly.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第七章 流体 ================= -->
+<section id="fluids">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑦ 流体 Fluids 🆕 <span class="en">Unit 8 · 权重 10–15% · 2024–25 起自物理2移入</span></h3>
+      <span class="unit-tag">新考纲变动最大处，首届考生尤其要重视</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>压强：$P = F/A$；液体静压 $P = P_0 + \rho gh$，只取决于深度，与容器形状无关 <span class="badge badge-err">⚠️易错</span></li>
+        <li>帕斯卡原理：密闭流体压强等值传递（液压升降机 $F_1/A_1 = F_2/A_2$）</li>
+        <li>浮力 = 排开流体的重力 $F_b = \rho_{液} V_{排} g$；浮沉判据：比较物体与液体密度 <span class="badge badge-hot">🔥必考</span></li>
+        <li>连续性方程 $A_1 v_1 = A_2 v_2$：管细处流速快 <span class="badge badge-hot">🔥必考</span></li>
+        <li>伯努利方程：水平流动时"流速大处压强小" <span class="badge badge-hot">🔥必考</span><span class="en"> — faster flow → lower pressure</span></li>
+      </ul>
+      <h4>核心公式 Key Equations</h4>
+      <div class="formula-box" data-tex="P = P_0 + \rho g h, \quad F_b = \rho V g, \quad A_1v_1 = A_2v_2">
+        $$P = P_0 + \rho g h \qquad F_b = \rho V_{\text{排}}\, g \qquad A_1 v_1 = A_2 v_2$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <div class="formula-box" data-tex="P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g y_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho g y_2">
+        $$P_1 + \frac{1}{2}\rho v_1^2 + \rho g y_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho g y_2$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 浮力（新单元重点）</span>
+          <p><strong>Q:</strong> A block of density $600\ \mathrm{kg/m^3}$ floats in water ($1000\ \mathrm{kg/m^3}$). What fraction of its volume is submerged?</p>
+          <p class="zh">密度 $600\ \mathrm{kg/m^3}$ 的木块漂浮在水（$1000\ \mathrm{kg/m^3}$）面上，浸入水中的体积占比为多少？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $0.4$</li>
+          <li class="correct">(B) $0.6$ ✓</li>
+          <li>(C) $0.8$</li>
+          <li>(D) $1.0$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>漂浮 → 浮力 = 重力：$\rho_{水} V_{浸} g = \rho_{物} V_{总} g$。
+              <span class="step-en">Floating: ρ_water·V_sub·g = ρ_obj·V_total·g.</span></li>
+            <li>$\dfrac{V_{浸}}{V_{总}} = \dfrac{\rho_{物}}{\rho_{水}} = \dfrac{600}{1000} = 0.6$。
+              <span class="step-en">V_sub/V_total = ρ_obj/ρ_water = 0.6.</span></li>
+            <li>速记结论：漂浮物体浸入比例 = 密度之比（冰山"十分之九在水下"即 $917/1025 \approx 0.9$）。
+              <span class="step-en">Submerged fraction = density ratio — this is why 90% of an iceberg is underwater.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 伯努利+连续性</span>
+          <p><strong>Q:</strong> Water flows through a horizontal pipe that narrows from cross-section $A_1 = 4A$ to $A_2 = A$. Compared with the wide section, the narrow section has:</p>
+          <p class="zh">水在水平管中流动，管道由截面积 $4A$ 变细为 $A$。与粗管段相比，细管段中：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 流速 2 倍、压强更大</li>
+          <li class="correct">(B) 流速 4 倍、压强更小 ✓</li>
+          <li>(C) 流速 4 倍、压强更大</li>
+          <li>(D) 流速不变、压强不变</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>连续性方程：$A_1v_1 = A_2v_2 \Rightarrow 4A\cdot v_1 = A\cdot v_2 \Rightarrow v_2 = 4v_1$。
+              <span class="step-en">Continuity: v₂ = (A₁/A₂)v₁ = 4v₁.</span></li>
+            <li>水平管伯努利：$y$ 相同，$v$ 增大 → $P$ 必然减小。
+              <span class="step-en">Bernoulli (same height): faster flow → lower pressure.</span></li>
+            <li>直觉误区：误以为"挤压使压强变大"——伯努利说的是沿流线的能量守恒，动压 $\tfrac12\rho v^2$ 增大则静压 $P$ 减小。
+              <span class="step-en">Don't confuse static pressure with the "squeeze" intuition — dynamic pressure rises, static pressure falls.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · AP 物理 1 专题 · 内容对标 College Board 2024–25 考纲</p>
+    <p style="margin-top:6px">例题为真题风格仿写题，用于考点训练；官方真题请见 <a href="past-papers.html">真题库</a> 指引。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

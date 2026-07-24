@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理C电磁 专题 | 高斯定理·麦克斯韦方程组·大题格式 | AP物理备考站</title>
+<meta name="description" content="AP物理C电磁核心：库仑定律、高斯定理、电势、电容、安培环路定理、电磁感应、麦克斯韦方程组，附FRQ大题标准书写格式。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html" class="active">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › AP 物理 C：电磁 <span class="en">AP Physics C: E&amp;M</span></div>
+    <h1>物理 C 电磁：从库仑定律到麦克斯韦方程组 <span class="en">Calculus-Based E&amp;M</span></h1>
+    <p>2025 年起 C 电磁升级为独立 3 小时完整考试（新增 LC 电路、位移电流等内容）。本页以对称性思想为主线：连续带电体积分求场 → 高斯定理 → 安培环路 → 电磁感应 → 麦克斯韦方程组，文末附大题标准书写格式。
+    <span class="en">From integrating charge distributions to Maxwell's equations, with the standard FRQ writing format.</span></p>
+    <div class="hero-badges">
+      <span>MCQ 40题 / 80分钟 / 50%</span>
+      <span>FRQ 4题 / 100分钟 / 50%</span>
+      <span>微积分基础 Calculus-based</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#coulomb">① 连续带电体</a>
+  <a href="#gauss">② 高斯定理</a>
+  <a href="#potential">③ 电势</a>
+  <a href="#capacitor">④ 电容与RC</a>
+  <a href="#ampere">⑤ 安培环路</a>
+  <a href="#induction">⑥ 电磁感应</a>
+  <a href="#maxwell">⑦ 麦克斯韦方程组</a>
+  <a href="#frq-format">⑧ 大题书写格式</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 第一章 连续带电体 ================= -->
+<section id="coulomb">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>① 连续带电体的电场 <span class="en">Unit 8 · Electric Fields from Charge Distributions</span></h3>
+      <span class="unit-tag">先积分微元场，再利用对称性化简</span>
+    </div>
+    <div class="chapter-body">
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>点电荷场 $E = \dfrac{kq}{r^2}$；连续体：$dE = \dfrac{k\,dq}{r^2}$，再积分 <span class="badge badge-hot">🔥必考</span></li>
+        <li>密度约定：线密度 $\lambda = Q/L$、面密度 $\sigma = Q/A$、体密度 $\rho = Q/V$；$dq = \lambda\,dx = \sigma\,dA = \rho\,dV$</li>
+        <li>标准流程：取微元 → 写 $d\vec E$ → 对称性消分量 → 积分剩余分量 <span class="badge badge-err">⚠️不分量直接积分是最常见错误</span></li>
+      </ul>
+      <div class="formula-box" data-tex="\vec E = \int \dfrac{k\,dq}{r^2}\hat r">
+        $$\vec{E} = \int \frac{k\,dq}{r^2}\,\hat{r}$$
+        <button class="copy-btn">复制</button>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 带电圆环轴线</span>
+          <p><strong>Q:</strong> A ring of radius $R$ carries total charge $Q$ uniformly. On the axis at distance $x$ from the center, the electric field magnitude is:</p>
+          <p class="zh">半径 $R$ 的均匀带电圆环总电量 $Q$，轴线上距环心 $x$ 处的电场大小为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $\dfrac{kQ}{x^2}$</li>
+          <li class="correct">(B) $\dfrac{kQx}{(x^2+R^2)^{3/2}}$ ✓</li>
+          <li>(C) $\dfrac{kQ}{(x^2+R^2)}$</li>
+          <li>(D) $\dfrac{kQx}{(x^2+R^2)^{1/2}}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>微元 $dq$ 到轴点距离恒为 $\sqrt{x^2+R^2}$，垂直分量由对称性抵消，只余轴向分量 $dE_x = \dfrac{k\,dq}{x^2+R^2}\cos\theta$，$\cos\theta = \dfrac{x}{\sqrt{x^2+R^2}}$。<span class="step-en">By symmetry only the axial component survives; cosθ = x/√(x²+R²).</span></li>
+            <li>积分（所有因子对 $dq$ 都是常数）：$E = \dfrac{kx}{(x^2+R^2)^{3/2}}\displaystyle\int dq = \dfrac{kQx}{(x^2+R^2)^{3/2}}$。<span class="step-en">Everything except dq is constant in the integral.</span></li>
+            <li>极限检验：$x \gg R$ 时 $E \to kQ/x^2$（退化为点电荷）✓；$x=0$ 时 $E=0$（环心对称）✓。<span class="step-en">Checks: far away it looks like a point charge; at the center E = 0.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二章 高斯定理 ================= -->
+<section id="gauss">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>② 高斯定理 Gauss's Law <span class="en">Unit 8 核心 · 每年必考</span></h3>
+      <span class="unit-tag">对称性决定高斯面形状</span>
+    </div>
+    <div class="chapter-body">
+      <div class="formula-box" data-tex="\Phi_E = \oint \vec E \cdot d\vec A = \dfrac{Q_{enc}}{\varepsilon_0}">
+        $$\Phi_E = \oint \vec{E}\cdot d\vec{A} = \frac{Q_{\text{enc}}}{\varepsilon_0}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>物理含义：穿出闭合面的电通量只由<strong>面内净电荷</strong>决定 <span class="badge badge-hot">🔥必考</span></li>
+        <li>三种对称性 → 三种高斯面：球对称→同心球面；柱对称（无限长线/柱）→同轴圆柱面；平面对称（无限大面）→"药盒"柱面 <span class="badge badge-hot">🔥必考</span></li>
+        <li>解题套路：由对称性断言 $\vec E$ 方向与面上 $E$ 为常数 → 提出积分号外 → $E\cdot A_{有效} = Q_{enc}/\varepsilon_0$ <span class="badge badge-err">⚠️必须先用文字陈述对称性，否则扣分</span></li>
+        <li>导体静电平衡：内部 $E=0$ → 高斯面内含于导体时 $Q_{enc}=0$（电荷只能分布在表面）</li>
+      </ul>
+
+      <details class="panel" open>
+        <summary>推导示范：均匀带电球体的 E(r)（内外两区）<span class="en">Derivation: solid insulating sphere</span></summary>
+        <div class="panel-body">
+          <p>半径 $R$、总电荷 $Q$ 均匀分布（体密度 $\rho = \frac{3Q}{4\pi R^3}$）：</p>
+          <ol style="margin-left:20px">
+            <li><strong>陈述对称性</strong>：电荷球对称分布 → $\vec E$ 沿径向且在同一球面上大小处处相等（阅卷第 1 个得分点）</li>
+            <li>取半径 $r$ 的同心球面为高斯面：$\oint E\,dA = E\cdot 4\pi r^2$</li>
+            <li><strong>外部</strong> $r \ge R$：$Q_{enc} = Q \Rightarrow E = \dfrac{Q}{4\pi\varepsilon_0 r^2} = \dfrac{kQ}{r^2}$（等同点电荷）</li>
+            <li><strong>内部</strong> $r &lt; R$：$Q_{enc} = \rho\cdot\frac{4}{3}\pi r^3 = Q\frac{r^3}{R^3} \Rightarrow E = \dfrac{kQr}{R^3}$（与 $r$ 成正比）</li>
+            <li>检验：$r=R$ 处两式都给出 $\frac{kQ}{R^2}$，连续 ✓</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 高斯定理概念</span>
+          <p><strong>Q:</strong> A point charge $+q$ sits at the center of a spherical Gaussian surface. If the radius of the sphere is doubled, the electric flux through the surface:</p>
+          <p class="zh">点电荷 $+q$ 位于球形高斯面中心。若球面半径加倍，穿过球面的电通量将：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 变为 1/4</li>
+          <li>(B) 变为 1/2</li>
+          <li class="correct">(C) 不变 ✓</li>
+          <li>(D) 变为 2 倍</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>高斯定理：$\Phi_E = Q_{enc}/\varepsilon_0$，只与包围电荷有关，与面的大小形状无关。<span class="step-en">Flux depends only on enclosed charge.</span></li>
+            <li>辨析：$E$ 变为 1/4（$E\propto 1/r^2$），但面积变为 4 倍，乘积不变。<span class="step-en">E drops by 4 but area grows by 4.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第三章 电势 ================= -->
+<section id="potential">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>③ 电势与电势能 Electric Potential <span class="en">Unit 9</span></h3>
+      <span class="unit-tag">场与势的积分互求</span>
+    </div>
+    <div class="chapter-body">
+      <div class="formula-box" data-tex="\Delta V = -\int \vec E \cdot d\vec l, \quad E = -\dfrac{dV}{dx}, \quad V = \int \dfrac{k\,dq}{r}">
+        $$\Delta V = -\int \vec{E}\cdot d\vec{l} \qquad E_x = -\frac{dV}{dx} \qquad V = \int \frac{k\,dq}{r}\ (\text{标量积分，无需分量})$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <ul class="kpoint">
+        <li>两条求 $V$ 的路线：已知 $E$ 用路径积分；已知电荷分布用标量积分 $V = \int k\,dq/r$（比求 $\vec E$ 简单，常先求 $V$ 再求导得 $E$）<span class="badge badge-hot">🔥高频技巧</span></li>
+        <li>电容器储能 $U = \tfrac12 QV = \tfrac12 CV^2 = \dfrac{Q^2}{2C}$</li>
+        <li>平行板间匀强场：$E = V/d$；点电荷电场中 $V$ 等值面为同心球面 <span class="badge badge-err">⚠️等势面⊥电场线</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第四章 电容与RC电路 ================= -->
+<section id="capacitor">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>④ 电容、电介质与 RC 电路 <span class="en">Units 10–11 · Capacitors &amp; RC Circuits</span></h3>
+      <span class="unit-tag">RC 充放电的微分方程是新考纲强化内容</span>
+    </div>
+    <div class="chapter-body">
+      <div class="formula-box" data-tex="C = \dfrac{\varepsilon_0 A}{d}, \quad q(t) = Q_0(1-e^{-t/RC})\text{ 充电}, \quad q(t) = Q_0 e^{-t/RC}\text{ 放电}">
+        $$C = \frac{\varepsilon_0 A}{d} \qquad q(t) = Q_0\left(1-e^{-t/RC}\right)\ \text{充电} \qquad q(t) = Q_0 e^{-t/RC}\ \text{放电}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <ul class="kpoint">
+        <li>插入电介质（断开电源）：$C \to \kappa C$，$Q$ 不变，$V \to V/\kappa$，$E \to E/\kappa$；接着电源则 $V$ 不变、$Q \to \kappa Q$ <span class="badge badge-err">⚠️两种接法结论相反，高频易错</span></li>
+        <li>时间常数 $\tau = RC$：充电经 $1\tau$ 达 63%，$5\tau$ 视为充满</li>
+        <li>列回路方程 $V_0 = IR + q/C$ 解微分方程得充放电曲线（C 级要求会推导）<span class="badge badge-hot">🔥必考</span></li>
+      </ul>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · RC 电路</span>
+          <p><strong>Q:</strong> An uncharged capacitor $C$ charges through resistor $R$ from battery $V_0$. Immediately after the switch closes, the current is:</p>
+          <p class="zh">未充电电容 $C$ 经电阻 $R$ 接电源 $V_0$ 充电。开关闭合瞬间，电流为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $0$</li>
+          <li class="correct">(B) $V_0/R$ ✓</li>
+          <li>(C) $V_0/(RC)$</li>
+          <li>(D) 无穷大</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$t=0$ 时 $q=0$ → 电容两端 $V_C = q/C = 0$，电容相当于"短路"。<span class="step-en">At t=0 the capacitor acts like a wire.</span></li>
+            <li>全部电压加在 $R$ 上：$I_0 = V_0/R$。<span class="step-en">Full voltage across R: I₀ = V₀/R.</span></li>
+            <li>对照：$t\to\infty$ 时电容充满相当于断路，$I\to 0$——"始短终断"是瞬态分析口诀。<span class="step-en">Initially a short, finally an open circuit.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第五章 安培环路定理 ================= -->
+<section id="ampere">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑤ 磁场与安培环路定理 Magnetism &amp; Ampère's Law <span class="en">Unit 12</span></h3>
+      <span class="unit-tag">与高斯定理方法完全平行</span>
+    </div>
+    <div class="chapter-body">
+      <div class="formula-box" data-tex="d\vec B = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l \times \hat r}{r^2}, \quad \oint \vec B \cdot d\vec l = \mu_0 I_{enc}">
+        $$d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{l}\times\hat{r}}{r^2} \qquad \oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enc}}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <h4>核心考点 Key Points</h4>
+      <ul class="kpoint">
+        <li>毕奥—萨伐尔定律求规则电流的磁场（圆弧中心 $B = \dfrac{\mu_0 I\theta}{4\pi R}$）<span class="badge badge-hot">🔥高频</span></li>
+        <li>安培环路三大应用：无限长直导线 $B = \dfrac{\mu_0 I}{2\pi r}$；长直螺线管内部 $B = \mu_0 nI$；环形螺线管 <span class="badge badge-hot">🔥必考</span></li>
+        <li>陈述对称性的标准话术："By symmetry, $\vec B$ is tangential and has constant magnitude on the circular Amperian loop."（与右手法则配合定方向）</li>
+      </ul>
+
+      <details class="panel">
+        <summary>推导示范：长直导线 + 长螺线管 <span class="en">Derivations</span></summary>
+        <div class="panel-body">
+          <p><strong>① 无限长直导线</strong>：取半径 $r$ 的圆形安培环路，由对称性 $\vec B$ 沿切向且环上大小相等：</p>
+          <p>$B\cdot 2\pi r = \mu_0 I \Rightarrow B = \dfrac{\mu_0 I}{2\pi r}$</p>
+          <p><strong>② 长直螺线管</strong>（$n$ 匝/米）：取矩形环路，一条边在管内平行轴线长 $\ell$（内部场均匀），对侧边在管外（$B\approx 0$），两短边与场垂直（点积为 0）：</p>
+          <p>$B\ell = \mu_0 (n\ell I) \Rightarrow B = \mu_0 nI$（内部匀强、方向由右手定则）</p>
+        </div>
+      </details>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 安培环路</span>
+          <p><strong>Q:</strong> A long straight wire carries current $I$. The magnetic field at distance $r$ is $B_0$. If both the current and the distance are doubled, the field becomes:</p>
+          <p class="zh">长直导线通电流 $I$，距导线 $r$ 处磁场为 $B_0$。若电流与距离都加倍，磁场变为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $4B_0$</li>
+          <li>(B) $2B_0$</li>
+          <li class="correct">(C) $B_0$ ✓</li>
+          <li>(D) $B_0/2$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: C</strong></div>
+        <div class="solution">
+          <ol>
+            <li>$B = \dfrac{\mu_0 I}{2\pi r}$：$I \to 2I$ 使 $B \to 2B_0$；$r \to 2r$ 使 $B \to B_0/2$；合起来不变。<span class="step-en">Doubling I doubles B; doubling r halves it — net change zero.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第六章 电磁感应 ================= -->
+<section id="induction">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑥ 电磁感应与电感 Electromagnetic Induction &amp; Inductance <span class="en">Unit 13</span></h3>
+      <span class="unit-tag">法拉第定律 + 楞次定律 + RL/LC 电路</span>
+    </div>
+    <div class="chapter-body">
+      <div class="formula-box" data-tex="\mathcal E = -\dfrac{d\Phi_B}{dt}, \quad \mathcal E = B\ell v, \quad U_L = \tfrac12 LI^2, \quad \tau_L = L/R">
+        $$\mathcal{E} = -\frac{d\Phi_B}{dt} \qquad \mathcal{E} = B\ell v\ (\text{动生}) \qquad U_L = \frac{1}{2}LI^2 \qquad \tau_L = \frac{L}{R}$$
+        <button class="copy-btn">复制</button>
+      </div>
+      <ul class="kpoint">
+        <li>磁通量变化的三条途径：$B$ 变、$A$ 变、夹角变——动生电动势 $\mathcal E = B\ell v$ 本质是 $A$ 变 <span class="badge badge-hot">🔥必考</span></li>
+        <li>楞次定律判定方向 + 能量守恒验证：感应电流的安培力总是<strong>阻碍</strong>导体运动（发电机/电磁制动原理）<span class="badge badge-hot">🔥必考</span></li>
+        <li>RL 电路：电流不能突变，$\tau = L/R$；LC 电路（新考纲强化）：$\omega = 1/\sqrt{LC}$，电场能与磁场能来回转化 <span class="badge badge-err">⚠️新增内容要重视</span></li>
+      </ul>
+
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 动生电动势</span>
+          <p><strong>Q:</strong> A rod of length $\ell$ slides at speed $v$ on rails in field $B$ (circuit resistance $R$). The magnetic force opposing the motion is:</p>
+          <p class="zh">长 $\ell$ 的导体棒以速度 $v$ 在导轨上滑动，磁场 $B$，回路电阻 $R$。阻碍运动的安培力大小为：</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) $\dfrac{B\ell v}{R}$</li>
+          <li class="correct">(B) $\dfrac{B^2\ell^2 v}{R}$ ✓</li>
+          <li>(C) $\dfrac{B\ell v^2}{R}$</li>
+          <li>(D) $\dfrac{B^2\ell^2 v^2}{R}$</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>电动势 $\mathcal E = B\ell v \Rightarrow$ 电流 $I = \dfrac{B\ell v}{R}$。<span class="step-en">EMF = Bℓv, so I = Bℓv/R.</span></li>
+            <li>安培力 $F = I\ell B = \dfrac{B\ell v}{R}\cdot\ell B = \dfrac{B^2\ell^2 v}{R}$，方向由楞次定律知与运动相反。<span class="step-en">F = IℓB = B²ℓ²v/R, opposing motion by Lenz's law.</span></li>
+            <li>能量检验：外力功率 $Fv = \dfrac{B^2\ell^2 v^2}{R} = I^2 R$ = 焦耳热功率 ✓（能量守恒，FRQ 常用此法拿分）。<span class="step-en">Power check: Fv = I²R ✓.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第七章 麦克斯韦方程组 ================= -->
+<section id="maxwell">
+  <div class="chapter">
+    <div class="chapter-head">
+      <h3>⑦ 麦克斯韦方程组 Maxwell's Equations <span class="en">Unit 13 收束 · 积分形式</span></h3>
+      <span class="unit-tag">要求：认识各方程的物理含义，能补全缺项</span>
+    </div>
+    <div class="chapter-body">
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>方程</th><th>积分形式</th><th>物理含义</th></tr>
+          <tr><td>高斯定理（电）</td><td>$\displaystyle\oint \vec E\cdot d\vec A = \frac{Q_{enc}}{\varepsilon_0}$</td><td>电荷是电场的源</td></tr>
+          <tr><td>高斯定理（磁）</td><td>$\displaystyle\oint \vec B\cdot d\vec A = 0$</td><td>不存在磁单极，磁力线闭合</td></tr>
+          <tr><td>法拉第定律</td><td>$\displaystyle\oint \vec E\cdot d\vec l = -\frac{d\Phi_B}{dt}$</td><td>变化的磁场产生（涡旋）电场</td></tr>
+          <tr><td>安培—麦克斯韦定律</td><td>$\displaystyle\oint \vec B\cdot d\vec l = \mu_0 I_{enc} + \mu_0\varepsilon_0\frac{d\Phi_E}{dt}$</td><td>电流与变化的电场都能产生磁场</td></tr>
+        </table>
+      </div>
+      <ul class="kpoint" style="margin-top:12px">
+        <li>位移电流 $I_d = \varepsilon_0\dfrac{d\Phi_E}{dt}$：充电电容极板间虽无传导电流，但变化电场等效于电流 $I_d$，保证电流连续性 <span class="badge badge-err">⚠️新考纲强化点</span></li>
+        <li>电磁波速 $c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}}$：麦克斯韦预言光是电磁波</li>
+        <li>对称之美：法拉第定律说"变磁生电"，安培—麦克斯韦定律说"变电生磁"——电磁波自我维持传播的根基</li>
+      </ul>
+      <div class="mcq">
+        <div class="mcq-q">
+          <span class="mcq-tag">典型 MCQ · 位移电流</span>
+          <p><strong>Q:</strong> A parallel-plate capacitor is being charged. Between the plates, the magnetic field is produced by:</p>
+          <p class="zh">平行板电容器充电过程中，极板之间的磁场由什么产生？</p>
+        </div>
+        <ul class="mcq-options">
+          <li>(A) 极板间的传导电流</li>
+          <li class="correct">(B) 极板间变化的电场（位移电流）✓</li>
+          <li>(C) 极板上的静止电荷</li>
+          <li>(D) 不产生磁场</li>
+        </ul>
+        <div class="mcq-ans"><strong>答案 Answer: B</strong></div>
+        <div class="solution">
+          <ol>
+            <li>极板间无电荷移动，传导电流为零（A 错）。<span class="step-en">No conduction current between plates.</span></li>
+            <li>充电时极板间 $E$ 增强，$\dfrac{d\Phi_E}{dt} \ne 0$ → 位移电流 $I_d$ 产生环绕磁场，与导线中传导电流产生的磁场衔接。<span class="step-en">The changing electric flux acts as a displacement current that produces the field.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第八章 大题书写格式 ================= -->
+<section id="frq-format">
+  <h2 class="section-title">C 电磁大题标准书写格式 <span class="en">Standard FRQ Writing Format</span></h2>
+  <p class="section-sub">C 电磁 FRQ 高度程式化，按以下模板书写可覆盖绝大多数得分点。<span class="en">E&amp;M FRQs are highly formulaic — this template covers most scoring points.</span></p>
+
+  <details class="panel" open>
+    <summary>模板 A：高斯定理求场（10 分题标准结构）</summary>
+    <div class="panel-body">
+      <ol style="margin-left:18px;font-size:.9rem">
+        <li><strong>对称性声明（1–2 分）</strong>："Because the charge distribution is spherically symmetric, the electric field must be radial and have the same magnitude at every point on a sphere of radius r."</li>
+        <li><strong>写高斯定理（1 分）</strong>：$\oint \vec E\cdot d\vec A = Q_{enc}/\varepsilon_0$</li>
+        <li><strong>左侧求通量（2 分）</strong>：$E(4\pi r^2)$——写明"电场垂直于高斯面且面上大小恒定，故可提出积分号"</li>
+        <li><strong>右侧算包围电荷（2 分）</strong>：分区讨论 $Q_{enc}$（如球内/球外），体分布要乘体积</li>
+        <li><strong>解出 E(r)（2 分）</strong>：两个区域各写一个结果，标注适用区间</li>
+        <li><strong>作图/检验（1–2 分）</strong>：画 $E$-$r$ 曲线；检验 $r=R$ 处连续、$r\to\infty$ 行为合理</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>模板 B：积分求连续带电体的场或势</summary>
+    <div class="panel-body">
+      <ol style="margin-left:18px;font-size:.9rem">
+        <li>画图取微元："Choose a charge element $dq = \lambda\,dx$ at position $x$."（1 分）</li>
+        <li>写微元贡献：$dE = \dfrac{k\,dq}{r^2}$（或 $dV = \dfrac{k\,dq}{r}$）（1 分）</li>
+        <li>对称性约简（求 $E$ 必写）："By symmetry, the perpendicular components cancel; only the x-component remains."（1–2 分）</li>
+        <li>写分量积分式并代入 $dq$、$r$、$\cos\theta$ 的表达式（2 分）</li>
+        <li>正确写出积分上下限并完成积分（2 分）</li>
+        <li>极限检验："For $x \gg R$, this reduces to $kQ/x^2$, the field of a point charge, as expected."（1 分）</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>模板 C：电磁感应综合题</summary>
+    <div class="panel-body">
+      <ol style="margin-left:18px;font-size:.9rem">
+        <li>写法拉第定律并指明磁通量表达式（1–2 分）</li>
+        <li>求导得 $\mathcal E(t)$，用楞次定律说明方向："By Lenz's law, the induced current flows clockwise so as to oppose the increase in flux."（2 分）</li>
+        <li>电路处理：$I = \mathcal E/R$，受力 $F = I\ell B$（2 分）</li>
+        <li>动力学方程：$m\dfrac{dv}{dt} = F_{外} - \dfrac{B^2\ell^2 v}{R}$，令 $dv/dt=0$ 求终端速度（2 分）</li>
+        <li>能量守恒回扣："The rate of work done by the external force equals the rate of Joule heating $I^2R$."（1–2 分）</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>通用扣分红线 <span class="en">Common point-losers</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li>用高斯定理却不写对称性声明 —— 直接失去第 1 个得分点</li>
+        <li>矢量式漏方向、积分漏上下限、微元 $dq$ 未用密度表示</li>
+        <li>答案不带单位；$E$ 与 $V$、$\Phi_E$ 与 $\Phi_B$ 符号混用</li>
+        <li>分区问题只写一个区域（如只求球外场漏掉球内）</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · AP 物理 C：电磁专题 · 内容对标 2024–25 新考纲（含位移电流/LC 电路等新增点）</p>
+    <p style="margin-top:6px">力学部分见 <a href="physics-c-mechanics.html">物理 C 力学</a>；公式速查见 <a href="formulas.html">公式库</a>。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

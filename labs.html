@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP物理实验专项 | 数据处理·图像分析·误差话术 | AP物理备考站</title>
+<meta name="description" content="AP物理四科考纲实验全覆盖：实验设计步骤、数据线性化处理、图像斜率分析、误差分析标准答题话术。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/dist/katex.min.css">
+<script defer src="assets/katex/dist/katex.min.js"></script>
+<script defer src="assets/katex/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="index.html">∑ AP物理备考站</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="physics1.html">AP物理1</a></li>
+      <li><a href="physics2.html">AP物理2</a></li>
+      <li><a href="physics-c-mechanics.html">物理C力学</a></li>
+      <li><a href="physics-c-em.html">物理C电磁</a></li>
+      <li><a href="formulas.html">公式库</a></li>
+      <li><a href="past-papers.html">真题库</a></li>
+      <li><a href="labs.html" class="active">实验</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="guide.html">备考指南</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 公式 / 真题" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌙</button>
+      <button class="menu-btn" id="menuBtn" title="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">首页</a> › AP 物理实验专项 <span class="en">Lab Skills</span></div>
+    <h1>实验专项：设计 · 数据 · 图像 · 误差 <span class="en">Design, Data, Graphs &amp; Error Analysis</span></h1>
+    <p>新考纲下每科 FRQ 固定含 1 道实验设计与分析题（LAB 型，10 分）。本页覆盖四科考纲建议的全部探究实验，给出线性化处理表与可直接默写的英文答题话术。
+    <span class="en">Every suggested investigation for the four courses, with linearization tables and ready-to-use scoring phrases.</span></p>
+    <div class="hero-badges">
+      <span>每科必考 1 道 LAB 型 FRQ</span>
+      <span>MCQ 中约 20% 与实验情境相关</span>
+      <span>话术按阅卷得分点设计</span>
+    </div>
+  </div>
+</header>
+
+<aside class="float-toc" id="floatToc">
+  <a href="#method">通用方法论</a>
+  <a href="#phrases">话术库</a>
+  <a href="#lab-p1">物理1实验</a>
+  <a href="#lab-p2">物理2实验</a>
+  <a href="#lab-pcm">C力学实验</a>
+  <a href="#lab-pce">C电磁实验</a>
+</aside>
+
+<main class="container">
+
+<!-- ================= 通用方法论 ================= -->
+<section id="method">
+  <h2 class="section-title">通用方法论 <span class="en">The Universal Method</span></h2>
+  <p class="section-sub">所有 LAB 型 FRQ 共用同一骨架，掌握后 10 分中稳拿 7+。</p>
+
+  <details class="panel" open>
+    <summary>第一步：实验设计（得设计分）<span class="en">Design</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li><strong>明确三量</strong>：自变量（每次只改一个）、因变量、控制变量——"Vary only ___ while keeping ___ and ___ constant."</li>
+        <li><strong>写清测量工具与操作</strong>："Measure ___ with a ___ (meterstick / stopwatch / photogate / balance / multimeter)."</li>
+        <li><strong>多次重复减小随机误差</strong>："Repeat each measurement ___ times and use the average."（测周期用"测 10 个周期再除以 10"）</li>
+        <li><strong>数据范围要够</strong>：至少 5–6 组数据且自变量跨度尽量大，否则图线趋势不可靠。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>第二步：数据线性化（核心技巧，得分析分）<span class="en">Linearization</span></summary>
+    <div class="panel-body">
+      <p>AP 阅卷对"画原始数据曲线"基本不给分析分；必须<strong>改写坐标轴使关系线性化</strong>，再用斜率求物理量：</p>
+      <div class="compare-wrap">
+        <table class="compare">
+          <tr><th>原始关系</th><th>线性化作图</th><th>斜率含义</th></tr>
+          <tr><td>$T = 2\pi\sqrt{L/g}$（单摆）</td><td>$T^2$ 对 $L$</td><td>$4\pi^2/g$ → 求 $g$</td></tr>
+          <tr><td>$T = 2\pi\sqrt{m/k}$（弹簧）</td><td>$T^2$ 对 $m$</td><td>$4\pi^2/k$ → 求 $k$</td></tr>
+          <tr><td>$v^2 = 2gh$（自由下落）</td><td>$v^2$ 对 $h$</td><td>$2g$</td></tr>
+          <tr><td>$x = \tfrac12 at^2$（匀加速）</td><td>$x$ 对 $t^2$</td><td>$a/2$</td></tr>
+          <tr><td>$PV = nRT$（等温气体）</td><td>$P$ 对 $1/V$</td><td>$nRT$</td></tr>
+          <tr><td>$K_{max} = hf - \phi$（光电效应）</td><td>$K_{max}$ 对 $f$（本身线性）</td><td>$h$，截距 $-\phi$</td></tr>
+          <tr><td>$q = Q_0 e^{-t/RC}$（放电）</td><td>$\ln q$ 对 $t$</td><td>$-1/RC$</td></tr>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>第三步：图像规范（得作图分）<span class="en">Graphing Checklist</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li>坐标轴标物理量<strong>与单位</strong>；刻度均匀且数据点占据图纸大部分区域</li>
+        <li>描点后画<strong>最佳拟合直线</strong>（best-fit line），不是"连点成线"，不要求过原点</li>
+        <li>斜率用图线上相距较远的两点计算，$\text{slope} = \Delta y/\Delta x$（不要用原始数据点，除非点恰在拟合线上）</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>第四步：误差分析（得误差分）<span class="en">Error Analysis</span></summary>
+    <div class="panel-body">
+      <ul class="kpoint">
+        <li><strong>必须指出影响方向</strong>："This would cause the measured value of ___ to be too large/too small, because…"——只写"会有误差"不得分</li>
+        <li>区分随机误差（多次测量取平均可减小）与系统误差（仪器零点、忽略摩擦/空气阻力/线质量，只能靠改进设计消除）</li>
+        <li>写改进措施："To reduce this error, one could ___ (e.g., use a motion sensor instead of a stopwatch)."</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 话术库 ================= -->
+<section id="phrases">
+  <h2 class="section-title">英文答题话术库 <span class="en">Scoring Phrase Bank</span></h2>
+  <p class="section-sub">按得分点分类，可直接默写到答卷。加粗部分按需替换。</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>得分点</th><th>英文句式（可直接默写）</th><th>中文说明</th></tr>
+      <tr><td>控制变量</td><td>"I will vary only <strong>the mass</strong> and keep <strong>the length and amplitude</strong> constant."</td><td>只改一个变量</td></tr>
+      <tr><td>测量操作</td><td>"Measure <strong>the time for 10 oscillations</strong> with a stopwatch and divide by 10 to obtain the period."</td><td>累计测量减小误差</td></tr>
+      <tr><td>重复取平均</td><td>"Repeat the measurement <strong>five</strong> times and use the average value."</td><td>减随机误差</td></tr>
+      <tr><td>线性化</td><td>"Plot <strong>T² versus L</strong> so that the relationship becomes linear."</td><td>改写坐标轴</td></tr>
+      <tr><td>斜率求量</td><td>"Since <strong>T² = (4π²/g)L</strong>, the slope equals <strong>4π²/g</strong>, so <strong>g = 4π²/slope</strong>."</td><td>先写理论式再对斜率</td></tr>
+      <tr><td>拟合线</td><td>"Draw a best-fit line; it does not need to pass through every point."</td><td>不连点、不必过原点</td></tr>
+      <tr><td>误差方向</td><td>"Because <strong>friction was ignored</strong>, the measured <strong>acceleration</strong> will be <strong>smaller than</strong> the true value."</td><td>必须给方向+原因</td></tr>
+      <tr><td>改进措施</td><td>"Using <strong>a photogate instead of a stopwatch</strong> would reduce reaction-time error."</td><td>对应到具体误差源</td></tr>
+      <tr><td>不确定性</td><td>"The uncertainty in <strong>the length</strong> is about <strong>±0.1 cm</strong>, which is small compared to <strong>its value</strong>, so it can be neglected."</td><td>定量比较有加分潜力</td></tr>
+      <tr><td>结论一致性</td><td>"The data support the hypothesis, since the graph of <strong>T² vs. L</strong> is linear as predicted."</td><td>用图像形状回扣理论</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 物理1实验 ================= -->
+<section id="lab-p1">
+  <h2 class="section-title">AP 物理 1 · 考纲实验清单 <span class="en">Physics 1 Labs</span></h2>
+  <p class="section-sub">每个实验的"作图 → 斜率"对应关系就是 LAB 题拿分的钥匙。</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>实验</th><th>测量量（工具）</th><th>线性化作图</th><th>斜率 → 目标量</th></tr>
+      <tr><td>单摆测 g 🔥</td><td>摆长 L（刻度尺）、周期 T（秒表测10T）</td><td>$T^2$ vs $L$</td><td>$4\pi^2/g$</td></tr>
+      <tr><td>弹簧测 k 🔥</td><td>悬挂质量 m、周期 T</td><td>$T^2$ vs $m$</td><td>$4\pi^2/k$</td></tr>
+      <tr><td>验证机械能守恒</td><td>下落高度 h、末速 v（光电门）</td><td>$v^2$ vs $h$</td><td>$2g$（若≈19.6 即守恒）</td></tr>
+      <tr><td>匀加速测 a</td><td>位置 x、时间 t（打点计时器/视频分析）</td><td>$x$ vs $t^2$</td><td>$a/2$</td></tr>
+      <tr><td>验证动量守恒（碰撞）🔥</td><td>两车质量、碰前碰后速度（双光电门）</td><td>直接比较 $m_1v_1$ 与 $m_1v_1'+m_2v_2'$</td><td>相对差 &lt; 5% 视为守恒</td></tr>
+      <tr><td>转动惯量（滚动 race）</td><td>斜面高 h、滚下时间/末速</td><td>$v^2$ vs $h$</td><td>$\dfrac{2g}{1+c}$，由斜率反推 $c$（$I=cMR^2$）</td></tr>
+      <tr><td>浮力与密度 🆕</td><td>物重、浸没视重（力传感器）、排开水体积</td><td>$F_b$ vs $V_{排}$</td><td>$\rho_{水} g$</td></tr>
+    </table>
+  </div>
+  <details class="panel" style="margin-top:12px">
+    <summary>示范：单摆测 g 的完整 LAB 题答题框架</summary>
+    <div class="panel-body">
+      <ol style="margin-left:18px;font-size:.9rem">
+        <li><strong>设计</strong>：固定小摆角（&lt;10°），改变摆长 L 共 6 组（0.2–1.2 m），每组测 10 个周期取平均再除以 10；</li>
+        <li><strong>原理式</strong>：$T = 2\pi\sqrt{L/g} \Rightarrow T^2 = \dfrac{4\pi^2}{g}L$；</li>
+        <li><strong>作图</strong>：纵轴 $T^2$、横轴 $L$，描点画最佳拟合直线，取线上两点算斜率；</li>
+        <li><strong>计算</strong>：$g = 4\pi^2/\text{slope}$，与 $9.8\ \mathrm{m/s^2}$ 比较求百分误差；</li>
+        <li><strong>误差</strong>："Reaction time in starting/stopping the stopwatch would add random scatter to T; measuring 10 oscillations reduces its effect on the period." + 一条改进（用光电门/视频计时）。</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 物理2实验 ================= -->
+<section id="lab-p2">
+  <h2 class="section-title">AP 物理 2 · 考纲实验清单 <span class="en">Physics 2 Labs</span></h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>实验</th><th>测量量（工具）</th><th>线性化作图</th><th>斜率 → 目标量</th></tr>
+      <tr><td>测电阻率 ρ 🔥</td><td>不同长度电阻丝的 V、I（伏安法）、直径（螺旋测微）</td><td>$R$ vs $L/A$</td><td>$\rho$</td></tr>
+      <tr><td>电源电动势与内阻 🔥</td><td>路端电压 V、电流 I（变阻器多组）</td><td>$V$ vs $I$</td><td>截距 $\mathcal E$，斜率 $-r$</td></tr>
+      <tr><td>测折射率 n 🔥</td><td>入射角/折射角（量角器）</td><td>$\sin\theta_1$ vs $\sin\theta_2$</td><td>$n_2/n_1$</td></tr>
+      <tr><td>双缝测波长</td><td>条纹间距 $\Delta y$、缝屏距 L、缝距 d</td><td>$\Delta y$ vs $L$（或 $\lambda L/d$ 直接算）</td><td>$\lambda/d$</td></tr>
+      <tr><td>光电效应测 h 🔥</td><td>不同频率光的截止电压 $V_s$</td><td>$eV_s$ vs $f$</td><td>$h$，截距 $-\phi$</td></tr>
+      <tr><td>验证玻意耳定律</td><td>封闭气体 P、V（压强传感器+注射器）</td><td>$P$ vs $1/V$</td><td>$nRT$（直线即验证）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= C力学实验 ================= -->
+<section id="lab-pcm">
+  <h2 class="section-title">AP 物理 C：力学 · 考纲实验清单 <span class="en">Physics C: Mechanics Labs</span></h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>实验</th><th>测量量（工具）</th><th>线性化作图</th><th>斜率 → 目标量</th></tr>
+      <tr><td>转动惯量测定 🔥</td><td>下落物 m、下落时间/末速、半径 R</td><td>$a$ vs $mg$（变质量）</td><td>与 $I$ 相关组合，反推 $I$</td></tr>
+      <tr><td>验证平行轴定理</td><td>物理摆周期 T、转轴位置 d</td><td>$T^2 d$ vs $d^2$（由 $T=2\pi\sqrt{I/mgd}$ 推）</td><td>$\dfrac{4\pi^2}{mg^2}\cdot\dfrac{I_{cm}}{M}$ 类组合</td></tr>
+      <tr><td>弹簧测 k 与 SHM 🔥</td><td>质量 m、周期 T</td><td>$T^2$ vs $m$</td><td>$4\pi^2/k$</td></tr>
+      <tr><td>空气阻力建模</td><td>下落速度-时间（视频/超声传感）</td><td>拟合 $v(t) = v_t(1-e^{-t/\tau})$</td><td>时间常数 $\tau = m/b$</td></tr>
+      <tr><td>验证 $v^2 \propto h$（能量）</td><td>斜面高 h、底端速度 v</td><td>$v^2$ vs $h$</td><td>$\dfrac{2g}{1+c}$（纯滚动）或 $2g$（滑动）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= C电磁实验 ================= -->
+<section id="lab-pce">
+  <h2 class="section-title">AP 物理 C：电磁 · 考纲实验清单 <span class="en">Physics C: E&amp;M Labs</span></h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <tr><th>实验</th><th>测量量（工具）</th><th>线性化作图</th><th>斜率 → 目标量</th></tr>
+      <tr><td>RC 充放电 🔥</td><td>电容电压 $V_C(t)$（示波器/采集器）</td><td>$\ln V_C$ vs $t$（放电）</td><td>$-1/RC$ → 求 C 或 R</td></tr>
+      <tr><td>测平行板电容</td><td>充电量 Q（电流积分）、板压 V、板距 d</td><td>$C$ vs $1/d$</td><td>$\varepsilon_0 A$</td></tr>
+      <tr><td>验证 $B \propto 1/r$（长直导线）</td><td>不同距离处磁感应强度（霍尔探头）、电流 I</td><td>$B$ vs $1/r$</td><td>$\mu_0 I/(2\pi)$</td></tr>
+      <tr><td>电磁感应 🔥</td><td>磁铁穿过线圈速度 v、感应电动势峰值 $\mathcal E$</td><td>$\mathcal E$ vs $v$</td><td>与 $N\Delta\Phi/\Delta x$ 相关组合</td></tr>
+      <tr><td>伏安法测未知电阻（含系统误差分析）</td><td>V、I 多组（两种接法）</td><td>$V$ vs $I$</td><td>$R$；比较两接法讨论表内阻影响</td></tr>
+    </table>
+  </div>
+  <details class="panel" style="margin-top:12px">
+    <summary>示范：RC 放电实验的误差话术</summary>
+    <div class="panel-body">
+      <p>"If the voltmeter has finite resistance $R_V$, it provides an extra discharge path in parallel with $R$. The measured time constant would be <strong>smaller</strong> than the true $RC$, because the equivalent resistance is $R\|R_V &lt; R$. To reduce this error, use a voltmeter with $R_V \gg R$ or measure the capacitor voltage with an electrometer."</p>
+      <p style="color:var(--text-secondary)">中文注释：电压表内阻有限 → 等效放电电阻变小 → 测得时间常数偏小。话术结构 = 误差源 → 等效分析 → 方向结论 → 改进，四步齐全才满分。</p>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>AP 物理备考站 · 实验专项 · 依据 College Board 科学实践（Science Practices）与新考纲 LAB 题型整理</p>
+    <p style="margin-top:6px">实验 FRQ 完整评分细则请对照 AP Central 官方 Scoring Guidelines；通用模板见 <a href="physics2.html#frq-template">FRQ 模板</a>。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<script src="assets/site.js"></script>
+</body>
+</html>
